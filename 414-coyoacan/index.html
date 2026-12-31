@@ -99,16 +99,17 @@ dd{margin:0;text-align:end;font-weight:600}
 .net{margin:4px 0 0;font-size:14px;color:var(--soft)}
 .go{position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:3px solid var(--blue);padding-block:10px max(10px,env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .net{border-top:1px solid var(--line);padding-top:6px}
+#cot{border-color:var(--blue);color:var(--text);font-weight:700;min-height:54px}
 #pdf{background:var(--blue);border-color:var(--blue);color:#fff;font-size:19px;font-weight:800;min-height:54px;padding-inline:34px}
 #msg{margin:0;font-weight:600;flex:1 0 100%}#msg:empty{display:none}#msg.bad{color:var(--warn)}
-@media(max-width:760px){.tot{grid-template-columns:minmax(0,1fr)}.big{flex:1 0 100%;justify-content:space-between}#pdf{flex:1 0 100%;order:-1}.big{order:-2}#msg{order:-3}#nueva{flex:1}}
+@media(max-width:760px){.tot{grid-template-columns:minmax(0,1fr)}.big{flex:1 0 100%;justify-content:space-between}#pdf{flex:1 0 100%;order:-1}.big{order:-2}#msg{order:-3}#nueva,#cot{flex:1 1 0;padding-inline:6px}#cot{flex-grow:1.25;white-space:nowrap}#nueva,#cot,#pdf{min-height:48px}}
 #rows.off td,#rows.off select,#rows.off input{background:var(--bg);cursor:not-allowed}
 </style>
 <section class="tot">
 <div><h2>Descuento opcional</h2><div class="disc" id="disc"></div><p id="dmsg" aria-live="polite"></p></div>
 <div><dl id="sum"></dl><p class="net">Precios netos: el total ya incluye IVA.</p></div>
 </section>
-<div class="go"><p id="msg" role="status"></p><div class="big"><span>Total a pagar</span><b id="total">$0.00</b></div><button id="nueva" type="button">Nueva orden</button><button id="pdf" type="button">Imprimir PDF</button></div>
+<div class="go"><p id="msg" role="status"></p><div class="big"><span>Total a pagar</span><b id="total">$0.00</b></div><button id="nueva" type="button">Nueva orden</button><button id="cot" type="button">Imprimir cotización</button><button id="pdf" type="button">Imprimir presupuesto</button></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -385,7 +386,8 @@ function comments(d,T,t,x,y,w,maxH){
     l=[...auto.flatMap(q=>d.splitTextToSize(q,w)),...(t?d.splitTextToSize(join?t.replace(/\s*\n\s*/g,' / '):t,w).slice(0,8):[])];
     if(4.8+(l.length-1)*lh<=maxH)break}
   T('COMENTARIOS',x,y,{b:1});l.forEach((q,i)=>T(q,x,y+4.8+i*lh,{s:S}));return 4.8+(l.length-1)*lh}
-function makePDF(){
+// cot: cotización para que el cliente se la lleve; sin OT, firmas ni ubicación
+function makePDF(cot){
   const c=calc(),off=Math.round(c.sub*s.d*100)/100,d=new jspdf.jsPDF({unit:'mm',format:'letter',compress:true});
   const L=15,R=200.9,M=113,blue=CENTER.rgb,ink=[0,0,0],v=f=>$(f).value.trim();
   const T=(t,x,y,o={})=>{
@@ -396,13 +398,15 @@ function makePDF(){
   const w=Math.min(18*CENTER.ratio,40),h=w/CENTER.ratio;d.addImage($('logo'),'PNG',L,21-h/2,w,h);
   d.setFont('helvetica','bold');d.setFontSize(18);const libre=R-d.getTextWidth('ORDEN DE PARTICULAR')-L-w-9;d.setFontSize(13);const zn=Math.min(13,13*libre/d.getTextWidth(CENTER.name)); // el nombre nunca toca el título
   T(CENTER.name,L+w+4,22.6,{b:1,s:zn,c:blue});
-  T('ORDEN DE PARTICULAR',R,21.8,{b:1,s:18,c:blue,a:'right'});T('PRESUPUESTO',R,28.6,{b:1,s:14,c:[75,75,75],a:'right'});
+  if(cot)T('COTIZACIÓN',R,24,{b:1,s:18,c:blue,a:'right'});else{T('ORDEN DE PARTICULAR',R,21.8,{b:1,s:18,c:blue,a:'right'});T('PRESUPUESTO',R,28.6,{b:1,s:14,c:[75,75,75],a:'right'})}
   rule(L,34,R,.8,blue);
   const half=(k,t,x,y,mx)=>{const z=T(k+': ',x,y,{b:1});T(t,x+z+1,y,{w:mx-x-z-2})};
-  [['FECHA',today(stamp)+' h','CLIENTE',v('cliente')],['ASESOR',v('asesor'),'TELÉFONO',v('tel')],['ARMADORA',v('marca'),'MODELO',v('auto')],['AÑO MODELO',v('anio'),'COLOR',v('color')],['PLACAS',v('placas'),'TAMAÑO',SIZES[s.size].n+(car?'':' (asignado por el asesor)')]].forEach((q,i)=>{
-    const y=51.5+i*6.5;half(q[0],q[1],L,y,M-3);if(q[2])half(q[2],q[3],M,y,R)});
-  T('OT: '+(v('ot')||'________'),L,43.2,{s:18,b:1,w:R-L});
-  let y=84;d.setFillColor(...blue);d.rect(L,y,R-L,7,'F');
+  let F=[['FECHA',today(stamp)+' h','CLIENTE',v('cliente')],['ASESOR',v('asesor'),'TELÉFONO',v('tel')],['ARMADORA',v('marca'),'MODELO',v('auto')],['AÑO MODELO',v('anio'),'COLOR',v('color')],['PLACAS',v('placas'),'TAMAÑO',SIZES[s.size].n+(car?'':' (asignado por el asesor)')]];
+  if(cot){const x=F.flatMap(q=>[[q[0],q[1]],[q[2],q[3]]]).filter(q=>q[1]);F=[];while(x.length)F.push([...x.shift(),...(x.shift()||[])])} // en la cotización no salen los datos vacíos
+  F.forEach((q,i)=>{
+    const y=(cot?43.2:51.5)+i*6.5;half(q[0],q[1],L,y,M-3);if(q[2])half(q[2],q[3],M,y,R)});
+  if(!cot)T('OT: '+(v('ot')||'________'),L,43.2,{s:18,b:1,w:R-L});
+  let y=cot?43.2+F.length*6.5+1.5:84;d.setFillColor(...blue);d.rect(L,y,R-L,7,'F');
   const H={b:1,s:8.5,c:[255,255,255]},X2=[17,84,130,164,198.9];
   T('PIEZA',X2[0],y+4.8,H);T('HOJALATERÍA',X2[1],y+4.8,H);T('CANT.',X2[2],y+4.8,{...H,a:'center'});T('P. UNITARIO',X2[3],y+4.8,{...H,a:'right'});T('IMPORTE',X2[4],y+4.8,{...H,a:'right'});
   y+=7;
@@ -416,6 +420,10 @@ function makePDF(){
   rule(S,y,R,.6,blue);y+=5.4;
   T('TOTAL',S,y,{b:1,s:13,c:blue});T(money(c.sub-off),R,y,{b:1,s:13,c:blue,a:'right'});
   T('Precios netos: el total ya incluye IVA.',R,y+6,{s:8.5,a:'right'});
+  if(cot){y=Math.max(y+22,cy+ch+12);rule(L,y,R,.2,[219,219,219]);
+    T('COTIZACIÓN VÁLIDA POR 30 DÍAS',(L+R)/2,y+7.5,{b:1,s:12,c:blue,a:'center'});
+    T('Para autorizar su cotización, su asesor requiere realizarle su presupuesto formal.',(L+R)/2,y+13.5,{s:10,a:'center'});
+    T('Generado: '+when(stamp),(L+R)/2,y+20,{b:1,s:7.5,a:'center'});return d}
   y=Math.max(y+40,158,cy+ch+10);
   [['Asesor',v('asesor'),30],['Cliente',v('cliente'),120.9]].forEach(q=>{rule(q[2],y,q[2]+65,.2,ink);T(q[0],q[2]+32.5,y+4,{s:8.5,a:'center'});if(q[1])T(q[1],q[2]+32.5,y+9,{b:1,s:8,a:'center',w:64})});
   // Aceptación del cliente, abajo de su nombre
@@ -427,11 +435,11 @@ function makePDF(){
 }
 let dl=null;if(self.claude?.use)claude.use('downloads').then(x=>dl=x).catch(()=>{});
 const clean1=t=>t.replace(/[^\x20-\x7E\xA1-\xFF]/g,'').replace(/\s+/g,' ').trim(); // solo letras que el PDF sabe escribir
-function ready(){ // revisa la orden antes de sacar cualquier PDF
+function ready(cot){ // revisa la orden antes de sacar cualquier PDF
   const c=calc();
-  if(!/[\p{L}\d]/u.test($('ot').value)){say('Falta el número de OT: va en la hoja y en el nombre del archivo.',1);$('ot').focus();return false}
-  const falta=(f,t)=>{if(/[\p{L}\d]/u.test($(f).value))return false;say(t+' Para cotizar no hace falta, pero para imprimir sí.',1);$(f).focus();return true};
-  if(falta('asesor','Falta el nombre del asesor.')||falta('cliente','Falta el nombre del cliente.')||falta('tel','Falta el teléfono del cliente.'))return false;
+  if(!cot&&!/[\p{L}\d]/u.test($('ot').value)){say('Falta el número de OT: va en la hoja y en el nombre del archivo.',1);$('ot').focus();return false}
+  const falta=(f,t)=>{if(/[\p{L}\d]/u.test($(f).value))return false;say(t,1);$(f).focus();return true};
+  if(!cot&&(falta('asesor','Falta el nombre del asesor.')||falta('cliente','Falta el nombre del cliente.')||falta('tel','Falta el teléfono del cliente.')))return false;
   if(!$('auto').value.trim()){say('Falta el modelo del auto.',1);$('auto').focus();return false}
   if(falta('marca','Falta la armadora.')||falta('anio','Falta el año modelo.'))return false;
   const y=$('anio').value.trim();if(y&&!(isYear(y)&&+y<=new Date().getFullYear()+1)){say('Revisa el año modelo: deben ser 4 números.',1);$('anio').focus();return false}
@@ -446,6 +454,7 @@ function ready(){ // revisa la orden antes de sacar cualquier PDF
   if(!dl&&self.claude?.use){say('La descarga no está disponible en esta vista. Usa el archivo de la orden en tu navegador.',1);return false}
   stamp=new Date;$('fecha').value=today(stamp);return true}
 const fileName=()=>'Presupuesto particular OT '+$('ot').value.replace(/[^\p{L}\d _-]/gu,' ').replace(/\s+/g,' ').trim()+'.pdf'; // siempre con el número de OT capturado
+const cotName=()=>('Cotización particular '+[$('auto'),$('anio')].map(e=>e.value).join(' ')+' placas '+$('placas').value).replace(/[^\p{L}\d _-]/gu,' ').replace(/\s+/g,' ').trim()+'.pdf';
 const put=async(x,n)=>{x.setProperties({title:n.slice(0,-4)});if(dl)await dl.save({filename:n,data:x.output('blob')});else x.save(n)};
 const done=()=>{saved=true;ask=false;$('nueva').textContent='Nueva orden'};
 // Imprimir: primero se registra la orden (de ahí sale el correo a administración) y solo entonces baja la hoja del cliente
@@ -465,6 +474,11 @@ const ubicar=()=>new Promise(ok=>{
 const orden=()=>({centro:CENTER.id,f:Object.fromEntries(ALLF.filter(k=>k!=='fecha').map(k=>[k,$(k).value.trim()])),catalogo:!!car,
   s:{size:s.size,d:s.d,doors:s.doors||0,rows:s.rows.filter(has).map(r=>r.sp?{sp:1,t:clean1(r.t),b:r.b,l:r.l,q:r.q}:{n:PARTS[r.p][0],l:r.l,q:r.q})},
   total:Math.round((calc().sub-Math.round(calc().sub*s.d*100)/100)*100)/100});
+// Cotización: no pide OT, cliente ni ubicación, no se registra ni manda correo. La captura se queda para volverla presupuesto
+$('cot').addEventListener('click',async()=>{
+  if(busy||!ready(true))return;
+  try{await put(makePDF(true),cotName());say('Ya se descargó la cotización. Si el cliente decide reparar, completa los datos e imprime el presupuesto.')}
+  catch(e){say('No se pudo descargar la cotización. Vuelve a intentar.',1)}});
 $('pdf').addEventListener('click',async()=>{
   if(busy||!ready())return;
   busy=true;$('pdf').disabled=true;$('pdf').textContent='Enviando…';say('Revisando la ubicación. Si te pide permiso, acéptalo.');
@@ -478,8 +492,8 @@ $('pdf').addEventListener('click',async()=>{
     if(!j.ok){say(j.error||'No se pudo registrar la orden, por eso no se imprimió.',1);return}
     stamp=new Date(j.hora);lugar=j.pie||(j.lugar?'Ubicación aproximada: '+j.lugar:'');
     await put(makePDF(),fileName());done();say('Orden registrada. Ya se descargó la hoja del cliente: imprímela y pide su firma.')
-  }catch(e){say('La orden sí se registró, pero no se descargó el PDF. Vuelve a picar Imprimir PDF.',1)}
-  finally{busy=false;$('pdf').disabled=false;$('pdf').textContent='Imprimir PDF'}});
+  }catch(e){say('La orden sí se registró, pero no se descargó el PDF. Vuelve a picar Imprimir presupuesto.',1)}
+  finally{busy=false;$('pdf').disabled=false;$('pdf').textContent='Imprimir presupuesto'}});
 
 function start(d){
   if(d&&d.s){s=d.s;s.rows=s.rows.filter(has).slice(0,MAXROWS);if(!s.rows.length)s.rows.push(row());s.rows.forEach(r=>{if(r.b===null)r.b=NaN;if(!(d.v>=2)||r.l<0)r.l=0;if(r.q===null)r.q=NaN})}
