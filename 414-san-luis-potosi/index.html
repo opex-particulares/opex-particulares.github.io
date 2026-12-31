@@ -421,7 +421,7 @@ function makePDF(cot){
   T('TOTAL',S,y,{b:1,s:13,c:blue});T(money(c.sub-off),R,y,{b:1,s:13,c:blue,a:'right'});
   T('Precios netos: el total ya incluye IVA.',R,y+6,{s:8.5,a:'right'});
   if(cot){y=Math.max(y+16,cy+ch+8);const aviso='Para autorizar los trabajos aquí descritos, es indispensable que su asesor le entregue el presupuesto formal de Orden de Particular y que usted lo firme de conformidad.';
-    const nota='NOTA: El centro de reparación no se hace responsable ni otorga garantía por trabajos realizados sin un presupuesto formal de Orden de Particular.';
+    const nota='NOTA: El centro de reparación no se hace responsable ni otorga garantía por trabajos realizados sin un presupuesto formal de Orden de Particular firmado por el titular.';
     let q,n,hh,e=1;for(;;e-=.05){d.setFont('helvetica','bold');d.setFontSize(15*e);q=d.splitTextToSize(aviso,R-L-14);d.setFontSize(11.5*e);n=d.splitTextToSize(nota,R-L-14);hh=(16.5+q.length*6.8+n.length*5.2+2.5)*e;if(y+hh+5<=275||e<.65)break} // si la hoja viene llena, se achica un poco
     d.setDrawColor(...blue);d.setLineWidth(.8);d.rect(L,y,R-L,hh);T('COTIZACIÓN VÁLIDA POR 30 DÍAS',(L+R)/2,y+8*e,{b:1,s:13*e,c:blue,a:'center'});
     q.forEach((t,j)=>T(t,(L+R)/2,y+(16.5+j*6.8)*e,{b:1,s:15*e,a:'center'}));
