@@ -404,17 +404,20 @@ function makePDF(cot){
   let F=[['FECHA',today(stamp)+' h','CLIENTE',v('cliente')],['ASESOR',v('asesor'),'TELÉFONO',v('tel')],['ARMADORA',v('marca'),'MODELO',v('auto')],['AÑO MODELO',v('anio'),'COLOR',v('color')],['PLACAS',v('placas'),'TAMAÑO',SIZES[s.size].n+(car?'':' (asignado por el asesor)')]];
   if(cot){const x=F.flatMap(q=>[[q[0],q[1]],[q[2],q[3]]]).filter(q=>q[1]);F=[];while(x.length)F.push([...x.shift(),...(x.shift()||[])])} // en la cotización no salen los datos vacíos
   F.forEach((q,i)=>{
-    const y=(cot?43.2:51.5)+i*6.5;half(q[0],q[1],L,y,M-3);if(q[2])half(q[2],q[3],M,y,R)});
+    const y=(cot?59:51.5)+i*6.5;half(q[0],q[1],L,y,M-3);if(q[2])half(q[2],q[3],M,y,R)});
+  if(cot){d.setFillColor(...blue);d.rect(L,37.5,R-L,14.5,'F'); // lo primero que lee el cliente
+    T('Este documento es únicamente una cotización informativa.',(L+R)/2,43.4,{b:1,s:12,c:[255,255,255],a:'center'});
+    T('No constituye una orden de trabajo ni autoriza reparación alguna.',(L+R)/2,49,{b:1,s:12,c:[255,255,255],a:'center'})}
   if(!cot)T('OT: '+(v('ot')||'________'),L,43.2,{s:18,b:1,w:R-L});
-  let y=cot?43.2+F.length*6.5+1.5:84;d.setFillColor(...blue);d.rect(L,y,R-L,7,'F');
+  let y=cot?59+F.length*6.5+1.5:84;d.setFillColor(...blue);d.rect(L,y,R-L,7,'F');
   const H={b:1,s:8.5,c:[255,255,255]},X2=[17,84,130,164,198.9];
   T('PIEZA',X2[0],y+4.8,H);T('HOJALATERÍA',X2[1],y+4.8,H);T('CANT.',X2[2],y+4.8,{...H,a:'center'});T('P. UNITARIO',X2[3],y+4.8,{...H,a:'right'});T('IMPORTE',X2[4],y+4.8,{...H,a:'right'});
   y+=7;
-  const RH=Math.min(7,84/c.rows.length),FS=Math.min(9,RH*2.5),B=RH/2+FS*.145,fit=(t,w)=>{d.setFont('helvetica','normal');d.setFontSize(FS);return Math.min(FS,FS*w/d.getTextWidth(t))};
+  const RH=Math.min(7,(cot?74:84)/c.rows.length),FS=Math.min(9,RH*2.5),B=RH/2+FS*.145,fit=(t,w)=>{d.setFont('helvetica','normal');d.setFontSize(FS);return Math.min(FS,FS*w/d.getTextWidth(t))};
   c.rows.forEach((r,i)=>{const p=price(r);if(i%2===0){d.setFillColor(245,245,245);d.rect(L,y,R-L,RH,'F')}
     const nm=(r.sp?clean1(r.t):nameOf(r)).toUpperCase();T(nm,X2[0],y+B,{s:fit(nm,64)});T(LEVELS[r.l].toUpperCase(),X2[1],y+B,{s:FS});T(r.q,X2[2],y+B,{a:'center',s:FS});T(money(r.sp?r.b:p),X2[3],y+B,{a:'right',s:FS});T(money(p*r.q),X2[4],y+B,{a:'right',s:FS});
     y+=RH;rule(L,y,R,.2,[219,219,219])});
-  y+=11;const S=130.9;const cy=y,ch=comments(d,T,v('notas'),L,y,105,(cot?212:245)-y);
+  y+=11;const S=130.9;const cy=y,ch=comments(d,T,v('notas'),L,y,105,(cot?216:245)-y);
   if(s.d){T('Subtotal',S,y,{s:10});T(money(c.sub),R,y,{s:10,a:'right'});y+=6.5;
     T('Descuento ('+Math.round(s.d*100)+'%)',S,y,{s:10});T('-'+money(off),R,y,{s:10,a:'right'});y+=1.8}
   rule(S,y,R,.6,blue);y+=5.4;
@@ -507,6 +510,8 @@ function start(d){
 }
 window.claude?.hot?.snapshot(()=>({v:5,s,f:Object.fromEntries(ALLF.map(f=>[f,$(f).value]))}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):(d=>{start(d);if(d)saved=false})(borrador());
+fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.text():'').then(v=>{v=v.trim();
+  if(!v||v==='e0f5bf2f48'||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 }
 </script>
 </body>
