@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Orden de particular Embajador México</title>
+<meta name="claude:search" content="Cotizador y orden de trabajo para clientes particulares de un taller de hojalatería y pintura. El asesor escribe el modelo, la armadora y el tamaño salen de un catálogo, y llena una tabla tipo Excel con piezas y nivel de hojalatería, ve el precio neto, aplica el descuento liberado por número de piezas y descarga la orden en PDF. Lleva el logotipo y el color del taller.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12171f);--ink:light-dark(#333a44,#eceff3);--soft:light-dark(#5d6470,#a7afbb);--line:light-dark(#d3d7dd,#374150);--blue:#ce2c1f;--cell:light-dark(#fff9d9,#2c2a1a);--text:light-dark(#ce2c1f,#ecafaa);--warn:light-dark(#b3261e,#ff9a92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,Arial,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
+h1{margin:0;font-size:clamp(30px,5vw,42px);line-height:1.05;font-weight:800}
+h2{margin:0 0 14px;font-size:20px;font-weight:800;color:var(--text)}
+section{padding-block:12px}
+label,legend{font-weight:600;font-size:15px}
+input,select{width:100%;height:46px;padding:0 12px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px}
+button{font:inherit;font-weight:600;min-height:46px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:8px 14px}
+button:disabled{cursor:not-allowed;color:var(--soft);border-style:dashed}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#fff;color:#333a44}
+header .in{padding-top:14px}
+.brand{display:flex;align-items:center;gap:18px;padding-bottom:10px;border-bottom:3px solid var(--blue)}
+.brand img{height:clamp(47px,6.6vw,62px);width:auto;max-width:150px;object-fit:contain;display:block;flex:none}
+.brand p{margin:0;font-weight:800;font-size:clamp(17px,2.4vw,22px);color:var(--text);flex:1}
+.brand h1{color:var(--text);text-align:end;font-size:clamp(22px,3.6vw,32px)}
+@media(max-width:640px){.brand{gap:12px}.brand p{font-size:15px;line-height:1.2}.brand h1{font-size:20px;max-width:8em}}
+</style>
+<header><div class="in"><div class="brand"><img id="logo" alt="Logotipo de EMBAJADOR MÉXICO" src="logo.png"><p>EMBAJADOR MÉXICO</p><h1>Orden de particular</h1></div></div></header>
+<main class="in">
+<style>
+.f{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 12px}
+.f label{display:block;font-size:14px;line-height:1.3;margin-bottom:2px}
+.f input,.g select,.g input{background:var(--cell)}
+.f input{height:44px}.f input:read-only{background:var(--bg);border-style:dashed;font-weight:600}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sizes button{text-align:start;padding:8px 12px;display:block}
+.sizes b{display:block;font-size:17px;font-weight:800;line-height:1.25}.sizes span{font-weight:400;font-size:13px;line-height:1.3;display:block}
+.under{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 16px;margin-top:8px}.under #ex{flex:1 1 280px}#bath{margin-inline-start:auto;font-weight:800;padding-inline:22px}
+.sizes.need button{border-color:var(--warn)}
+#ex{margin:6px 0 0;font-size:15px;color:var(--soft)}#ex button{min-height:36px;padding:4px 12px;font-size:14px}#ex.warn{color:var(--warn);font-weight:600}.sizes button:disabled[aria-pressed=false]{opacity:.55}
+@media(max-width:760px){.f{grid-template-columns:repeat(2,minmax(0,1fr))}.sizes button{text-align:center;padding:8px 4px}.sizes span{display:none}}
+</style>
+<section><div class="f">
+<div><label for="ot">Orden de trabajo (OT)</label><input id="ot" maxlength="30" autocomplete="off" enterkeyhint="next"></div>
+<div><label for="fecha">Fecha y hora</label><input id="fecha" readonly tabindex="-1"></div>
+<div><label for="asesor">Asesor</label><input id="asesor" maxlength="40" autocomplete="off" enterkeyhint="next"></div>
+<div><label for="cliente">Cliente</label><input id="cliente" maxlength="50" autocomplete="off" enterkeyhint="next"></div>
+<div><label for="tel">Teléfono</label><input id="tel" type="tel" maxlength="20" autocomplete="off" enterkeyhint="next"></div>
+<div><label for="auto">Modelo</label><input id="auto" autocomplete="off" enterkeyhint="next" maxlength="40" placeholder="Ej. Aveo"></div>
+<div><label for="marca">Armadora</label><input id="marca" autocomplete="off" enterkeyhint="next" maxlength="20" readonly></div>
+<div><label for="anio">Año modelo</label><input id="anio" autocomplete="off" enterkeyhint="next" maxlength="4" inputmode="numeric"></div>
+<div><label for="color">Color</label><input id="color" autocomplete="off" enterkeyhint="next" maxlength="25"></div>
+<div><label for="placas">Placas</label><input id="placas" autocomplete="off" enterkeyhint="next" maxlength="12"></div>
+</div></section>
+<section><div class="sizes" id="sizes" role="group" aria-label="Tamaño del auto"></div><div class="under"><p id="ex"></p><button type="button" id="bath" aria-pressed="false">Baño de pintura</button></div><div class="doors" id="doors" role="group" aria-label="Puertas del auto" hidden><span>Puertas del auto:</span><button type="button" id="door5" aria-pressed="false">4 o 5 puertas</button><button type="button" id="door3" aria-pressed="false">2 o 3 puertas</button></div></section>
+<style>
+.g{width:100%;border-collapse:collapse;table-layout:fixed}
+.g th{background:var(--blue);color:#fff;font-size:14px;font-weight:600;padding:8px 10px;text-align:start}
+.g td{border:1px solid var(--line);padding:0;height:44px}
+.g th:nth-child(1){width:32%}.g th:nth-child(2){width:23%}.g th:nth-child(3){width:9%}.g th:nth-child(6){width:46px}
+.del{border:0;border-radius:0;width:100%;height:44px;min-height:44px;padding:0;font-size:22px;line-height:1;color:var(--soft)}.del:hover{color:var(--warn)}
+#add,#addsp{margin-top:10px;border-color:var(--blue);color:var(--text)}.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.g th:nth-child(n+4),.g td.m{text-align:end}.g td.m{padding-inline:10px;font-variant-numeric:tabular-nums}.g td.t{font-weight:800}
+.g select,.g input{border:0;border-radius:0;height:44px;display:block}.g input{text-align:center;padding:0 4px}
+.g .sp input{text-align:start;padding:0 12px}.g .sp td:nth-child(3) input{text-align:center;padding:0 4px}.g .sp td.m{padding:0}.g .sp td.m input{text-align:end;padding:0 10px}.g .sp td.t{padding-inline:10px}
+.g select:disabled{opacity:1;color:var(--ink);appearance:none}
+.g :focus-visible{outline-offset:-3px}
+.cm{margin-top:8px}.cm label{display:block;font-size:14px}.cm textarea{display:block;width:100%;font:inherit;color:var(--ink);background:var(--cell);border:1.5px solid var(--line);border-radius:6px;padding:9px 12px;min-height:66px;resize:vertical}.cm small{font-size:13px;color:var(--soft)}
+#auto2{margin:8px 0 4px;padding:8px 12px 8px 28px;background:var(--bg);border:1.5px dashed var(--line);border-radius:6px;font-size:14px}#auto2:empty{display:none}
+#rin{margin:6px 0 0;font-size:14px;color:var(--soft);min-height:21px}
+@media(max-width:640px){.g th{padding:7px 5px;font-size:13px}.g th:nth-child(4),.g td:nth-child(4){display:none}.g th:nth-child(1){width:35%}.g th:nth-child(2){width:23%}.g th:nth-child(3){width:12%}.g th:nth-child(6){width:34px}.g select{padding:0 4px}.g td.m{padding-inline:5px}}
+</style>
+<section><table class="g"><thead><tr><th>Pieza</th><th>Hojalatería</th><th>Cant.</th><th>P. unitario</th><th>Importe</th><th><span class="vh">Quitar</span></th></tr></thead><tbody id="rows"></tbody></table><div class="addrow"><button id="add" type="button">Agregar pieza</button><button id="addsp" type="button">Agregar pieza especial</button></div><p id="rin"></p><div class="cm"><label for="notas">Comentarios de las piezas</label><textarea id="notas" rows="2" maxlength="300" placeholder="Ej. la salpicadera trae un golpe previo cerca del faro"></textarea><ul id="auto2" aria-label="Comentarios automáticos"></ul><small>Sale en la hoja que se imprime.</small></div></section>
+<style>
+.tot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px;align-items:start}
+.tot h2{font-size:16px;margin-bottom:6px}
+/* celular: la pieza va en su propio renglón para que se lea completa, con su lado */
+@media(max-width:640px){.g table,table.g,.g thead,.g tbody{display:block;width:100%}.g tr{display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr) 44px}.g thead th:nth-child(1),.g thead th:nth-child(6){display:none}.g th:nth-child(n),.g td:nth-child(n){width:auto}.g th:nth-child(5){grid-column:3/5;text-align:end}.g td:nth-child(1){grid-column:1/4;grid-row:1}.g td:nth-child(6){grid-column:4;grid-row:1}.g td:nth-child(5){grid-column:3/5;display:flex;align-items:center;justify-content:flex-end}.g td:nth-child(1) select,.g td:nth-child(1) input{font-weight:700}.g .sp td:nth-child(4){display:block;grid-column:3/5;grid-row:2}.g .sp td:nth-child(5){grid-column:1/5;grid-row:3}.g tbody tr{border-bottom:2px solid var(--line)}}
+.doors{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}.doors[hidden]{display:none}.doors span{font-weight:700}@media(max-width:640px){.doors span{flex:1 0 100%}.doors button{flex:1}}
+#addsp{background:transparent;border-color:light-dark(#9ca3af,#6b7280);color:light-dark(#4b5563,#b6bcc6);font-weight:500}
+.addrow{display:grid;grid-template-columns:calc(55% - 6px) auto;justify-items:start;justify-content:start}@media(max-width:640px){.addrow{display:flex;flex-wrap:wrap;justify-content:space-between}}
+.disc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:640px){.disc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.disc button{padding:6px 4px;line-height:1.25}.disc small{display:block;font-weight:400;font-size:13px}
+#dmsg{margin:6px 0 0;font-size:14px;color:var(--soft)}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:2px 16px;font-variant-numeric:tabular-nums}
+dd{margin:0;text-align:end;font-weight:600}
+.big{display:flex;align-items:baseline;gap:12px;color:var(--text);font-weight:800;font-size:18px;margin-inline-end:auto}
+.big b{font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.net{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.go{position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:3px solid var(--blue);padding-block:10px max(10px,env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.net{border-top:1px solid var(--line);padding-top:6px}
+#pdf{background:var(--blue);border-color:var(--blue);color:#fff;font-size:19px;font-weight:800;min-height:54px;padding-inline:34px}
+#msg{margin:0;font-weight:600;flex:1 0 100%}#msg:empty{display:none}#msg.bad{color:var(--warn)}
+@media(max-width:760px){.tot{grid-template-columns:minmax(0,1fr)}.big{flex:1 0 100%;justify-content:space-between}#pdf{flex:1 0 100%;order:-1}.big{order:-2}#msg{order:-3}#nueva{flex:1}}
+#rows.off td,#rows.off select,#rows.off input{background:var(--bg);cursor:not-allowed}
+</style>
+<section class="tot">
+<div><h2>Descuento opcional</h2><div class="disc" id="disc"></div><p id="dmsg" aria-live="polite"></p></div>
+<div><dl id="sum"></dl><p class="net">Precios netos: el total ya incluye IVA.</p></div>
+</section>
+<div class="go"><p id="msg" role="status"></p><div class="big"><span>Total a pagar</span><b id="total">$0.00</b></div><button id="nueva" type="button">Nueva orden</button><button id="pdf" type="button">Imprimir PDF</button></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+// ---- Datos del centro (cambian por cada liga; el logo está en el encabezado) ----
+const CENTER={"id": "embajador-mexico", "name": "EMBAJADOR MÉXICO", "rgb": [206, 44, 31], "ratio": 1.5385, "tz": "America/Mexico_City"},ENVIO="https://script.google.com/macros/s/AKfycby7vQLdMH0IscZ9OMB5ACkLRSaySfFkrbxYHXlmwPCkp5d2XRR3UpQKHvNziRHYNUF6/exec";
+// ---- Precios netos (IVA incluido) y reglas ----
+const PRECIOS={"version": "2026-12-31", "tamanos": [{"nombre": "Chico", "factor": 1, "ejemplos": "Chevrolet Beat, Nissan March, Hyundai Grand i10, Suzuki Swift, Renault Kwid"}, {"nombre": "Mediano", "factor": 1.15, "ejemplos": "VW Jetta, Nissan Versa, Chevrolet Aveo, Mazda 3, Honda City. Camionetas: Honda CR-V, Toyota RAV4, Nissan X-Trail"}, {"nombre": "Grande", "factor": 1.3, "ejemplos": "VW Teramont, Chevrolet Suburban, Ford Expedition, Toyota Sequoia, Nissan Armada"}], "aumentos": [1.12, 1.14, 1.16], "descuentos": [[3, 0.05], [4, 0.1], [5, 0.15], ["baño", 0.2]], "especial_cuenta_arriba_de": 999, "piezas": [["Fascia delantera", 2645, 4], ["Fascia trasera", 2645, 4], ["Salpicadera del. der.", 2824, 4], ["Salpicadera del. izq.", 2824, 4], ["Puerta del. der.", 3138, 4], ["Puerta del. izq.", 3138, 4], ["Puerta tras. der.", 3228, 4], ["Puerta tras. izq.", 3228, 4], ["Cofre", 3183, 4], ["Costado der.", 2645, 4], ["Costado izq.", 2645, 4], ["Estribo der.", 2100, 4], ["Estribo izq.", 2100, 4], ["Poste der.", 1300, 4], ["Poste izq.", 1300, 4], ["Toldo", 3183, 4], ["Carcasas de espejo (par)", 1031, 2], ["Rin del. der.", 2645, 3], ["Rin del. izq.", 2645, 3], ["Rin tras. der.", 2645, 3], ["Rin tras. izq.", 2645, 3]]};
+const SIZES=PRECIOS.tamanos.map(t=>({n:t.nombre,f:t.factor,e:t.ejemplos})),GROW=[1,...PRECIOS.aumentos],PARTS=PRECIOS.piezas,SPMIN=PRECIOS.especial_cuenta_arriba_de;
+const LEVELS=['No','Leve','Medio','Fuerte'];
+const TIERS=[[0,0],...PRECIOS.descuentos];
+const MAXROWS=PARTS.length+3,FIELDS=['ot','fecha','asesor','cliente','tel','auto','marca','anio','color','placas'],ALLF=[...FIELDS,'notas'];
+// ---- Catálogo de vehículos: marca:[chicos, medianos, grandes] ----
+const CARS={
+ "Chevrolet":["Beat, Spark, Chevy, Matiz, Bolt, Joy, Pop", "Aveo, Onix, Cavalier, Cruze, Sonic, Optra, Corsa, Astra, Vectra, Malibu, Prisma, Epica, Camaro, Trax, Tracker, Groove, Captiva, Equinox, Montana, Tornado, Meriva, Zafira, Aveo Hatchback, Corvette, Cobalt, HHR, Impala, Monza, Cutlass, Lumina, Tigra, Volt, Aveo RS, Spark EUV", "Suburban, Tahoe, Traverse, Blazer, Trailblazer, Silverado, Cheyenne, Colorado, S10, Avalanche, Express, Uplander, Astro, Venture, Trail Blazer, Tornado Van, S10 Max, Express Max, Kodiak, Blazer EV, Luv"],
+ "Nissan":["March, Micra, Leaf, Note, Cube", "Versa, Sentra, Tsuru, Tiida, Aprio, Platina, Almera, Altima, Maxima, V-Drive, Kicks, Juke, X-Trail, Rogue, Qashqai, Magnite, Lucino, 350Z, 370Z, GT-R, Hikari, Sunny, Pulsar, Primera, Ariya, Bluebird", "Armada, Pathfinder, Murano, Frontier, NP300, Titan, Urvan, Quest, Xterra, Estaquitas, NV200, NV1500, NV2500, NV3500, Serena, Cabstar, Doble Cabina"],
+ "VW":["Up, Gol, Pointer, Polo, Lupo, Fox, Crossfox, Beetle, Vocho, New Beetle, Atlantic, Caribe", "Jetta, Bora, Vento, Virtus, Golf, Passat, CC, Derby, Tiguan, Taos, T-Cross, Nivus, Tera, Saveiro, GTI, GLI, Eos, Arteon, Scirocco, ID.4, Combi Van, Parati, Corsar, Taigun", "Teramont, Touareg, Amarok, Atlas, Transporter, Crafter, Caddy, Eurovan, Routan, Teramont Cross Sport, Combi, Sharan, Touran, Multivan, Caravelle, ID.Buzz, Phaeton"],
+ "Toyota":["Yaris Hatchback, Starlet, Prius C, Etios, Yaris HB", "Yaris, Corolla, Camry, Prius, Matrix, RAV4, C-HR, Corolla Cross, Yaris Cross, Raize, Avanza, Rush, 86, GR86, Supra, Celica, Avalon, Crown, MR2, Echo", "Sequoia, Highlander, Grand Highlander, 4Runner, Sienna, Tacoma, Tundra, Hilux, Hiace, Land Cruiser, Fortuner, Venza, FJ Cruiser, Land Cruiser Prado"],
+ "Honda":["Fit", "City, Civic, Accord, Insight, CR-V, HR-V, BR-V, WR-V, CR-Z, Element, Prelude, S2000, Clarity", "Pilot, Odyssey, Ridgeline, Passport, Crosstour"],
+ "Hyundai":["Grand i10, i10, Atos, i20, HB20, Getz", "Accent, Verna, Elantra, Sonata, Ioniq, Creta, Creta Grand, Venue, Tucson, Kona, Ix35, Grand i10 Sedan, Veloster, Genesis Coupe, Tiburon, Ioniq 5, Ioniq 6", "Santa Fe, Palisade, Starex, H-1, H100, Staria, Veracruz, Azera, Santa Cruz, H350, Equus"],
+ "Kia":["Picanto, Morning", "Rio, Forte, K3, K4, K5, Optima, Soul, Stonic, Seltos, Sportage, Niro, Sonet, Stinger, EV6, Cerato, Spectra, Rondo, EV3, EV5", "Sorento, Sedona, Carnival, Telluride, EV9, Cadenza, Tasman"],
+ "Mazda":["2, Demio", "3, 5, 6, MX-5, CX-3, CX-30, CX-5, CX-50, RX-8, RX-7, MX-30", "CX-7, CX-9, CX-70, CX-90, BT-50, MPV, Tribute, B2300, B2500"],
+ "Ford":["Ka, Fiesta Hatchback, Figo Hatchback, Fiesta HB, Figo HB, Ka+", "Fiesta, Figo, Focus, Fusion, Mondeo, Mustang, Ikon, Escape, Ecosport, Territory, Bronco Sport, Maverick, Courier, Contour, C-Max, Escort, Taurus, Five Hundred, Topaz, Thunderbird, Cougar", "Expedition, Explorer, Edge, Lobo, F-150, F-250, F-350, Ranger, Bronco, Transit, Econoline, Excursion, Windstar, Freestar, Everest, Flex, Freestyle, Crown Victoria, Grand Marquis, Aerostar, Club Wagon, Mustang Mach-E, F-450, E-150, E-250, E-350"],
+ "Renault":["Kwid, Sandero, Clio, Twizy, Twingo, Zoe", "Logan, Fluence, Megane, Scala, Duster, Stepway, Captur, Koleos, Kardian, Oroch, Kangoo, Safrane, Scenic, Euro Clio, Megane E-Tech, Laguna", "Trafic, Master, Boreal"],
+ "Suzuki":["Swift, Ignis, Celerio, S-Presso, Alto", "Dzire, Ciaz, SX4, Baleno, Aerio, Vitara, Grand Vitara, S-Cross, Fronx, Ertiga, XL7, Jimny, Kizashi, Liana, Samurai, Swift Sedan", ""],
+ "Fiat":["Mobi, Uno, Palio, 500, Panda, Punto, Grande Punto, Idea", "Argo, Cronos, Siena, Linea, Pulse, Fastback, 500X, 500L, Strada, Adventure, Albea, Bravo, Stilo, 124 Spider, Tipo, Fiorino", "Ducato"],
+ "Dodge":["i10", "Attitude, Vision, Neon, Dart, Stratus, Avenger, Charger, Challenger, Caliber, Journey, Verna, Hornet, Magnum, Spirit, Shadow, Intrepid, Viper", "Durango, Nitro, Caravan, Grand Caravan, Dakota, Ramcharger"],
+ "RAM":["", "700, 1200, Rampage", "1500, 2500, 4000, ProMaster, ProMaster Rapid, 3500, 5500"],
+ "Chrysler":["", "Cirrus, 200, 300, PT Cruiser, Sebring, Crossfire, Concorde, New Yorker, 300C, 300M", "Town & Country, Voyager, Pacifica, Aspen, Grand Voyager"],
+ "Jeep":["", "Renegade, Compass, Patriot, Avenger", "Cherokee, Grand Cherokee, Wrangler, Gladiator, Liberty, Commander, Wagoneer, Grand Wagoneer"],
+ "GMC":["", "Terrain", "Yukon, Acadia, Sierra, Canyon, Envoy, Safari, Savana, Hummer EV"],
+ "Cadillac":["", "CTS, ATS, CT4, CT5, XT4, CTS-V, Optiq", "Escalade, SRX, XT5, XT6, STS, DTS, XTS, CT6, Lyriq, DeVille, Vistiq"],
+ "Buick":["", "Encore, Encore GX, Envista, Verano, Regal, LaCrosse, Envision", "Enclave, Rainier, Rendezvous, Lucerne"],
+ "SEAT":["Ibiza, Mii", "Leon, Cordoba, Toledo, Altea, Arona, Ateca, Exeo, Leon Cupra", "Tarraco, Alhambra"],
+ "Cupra":["", "Formentor, Leon, Born, Ateca, Terramar", ""],
+ "Peugeot":["206, 207, 208, 107, 106", "301, 307, 308, 405, 406, 407, 508, 2008, 3008, Partner, RCZ, 408", "5008, Landtrek, Expert, Manager, Rifter, 607, 807, Traveller"],
+ "Mitsubishi":["Mirage", "Mirage G4, Lancer, ASX, Eclipse, Eclipse Cross, Outlander Sport, Xpander, Outlander, Galant, Colt", "Montero, Montero Sport, L200, Endeavor, L300, Pajero, Grandis, Triton"],
+ "MG":["3", "5, GT, 6, 7, ZS, One, HS, 4, Cyberster, Marvel R", "RX8, RX9"],
+ "BYD":["Dolphin Mini, Seagull", "Dolphin, King, Seal, Song, Song Plus, Yuan, Yuan Pro, Han, Sealion 7, Atto 3", "Shark, Tang"],
+ "JAC":["E10X, J2, E Sei1", "J3, J4, J5, J7, Sei2, Sei3, Sei4, Sei6, E J7, E Sei4 Pro", "Sei7, Frison, T6, T8, T9, JS8 Pro, X200, X250, Sunray"],
+ "Chirey":["", "Tiggo 2, Tiggo 3, Tiggo 4, Tiggo 7, Arrizo, Tiggo 4 Pro, Tiggo 7 Pro, Arrizo 8", "Tiggo 8, Tiggo 8 Pro"],
+ "Omoda":["", "C5, O5", "C9"],
+ "Changan":["", "Alsvin, CS35, CS55, Eado, UNI-T, UNI-V", "CS75, CS95, UNI-K, Hunter"],
+ "Geely":["", "Emgrand, Coolray, GX3, Cityray, Geometry C", "Okavango, Starray, Monjaro"],
+ "GAC":["", "Emzoom, Empow, Emkoo", "GS8"],
+ "BAIC":["", "D20, X25, X35, X55, BJ20", "BJ40"],
+ "Subaru":["", "Impreza, Legacy, WRX, BRZ, XV, Crosstrek, Forester, Outback", "Ascent, Tribeca, Evoltis"],
+ "Mini":["Cooper, Clubman, Paceman, One", "Countryman", ""],
+ "Smart":["Fortwo, Forfour", "", ""],
+ "Audi":["A1", "A3, A4, A5, A6, TT, Q2, Q3, Q4, S3, RS3, S4, RS4, S5, RS5, RSQ3, TTS, Allroad", "A7, A8, Q5, Q7, Q8, E-Tron, S6, RS6, S7, RS7, S8, SQ5, SQ7, SQ8, RSQ8, Q6, R8"],
+ "BMW":["", "Serie 1, Serie 2, Serie 3, Serie 4, Serie 5, 118i, 120i, 125i, 218i, 220i, 318i, 320i, 325i, 328i, 330i, 335i, 420i, 430i, 520i, 528i, 530i, X1, X2, X3, X4, M2, M3, M4, M135i, M235i, Z3, Z4, i3, i4, 116i, 318ti, 323i, 340i, 440i, 535i, 540i, 550i", "Serie 7, X5, X6, X7, M5, M8, Serie 6, Serie 8, i7, iX, 740i, 750i"],
+ "Mercedes-Benz":["", "Clase A, Clase B, Clase C, Clase E, A200, A250, C180, C200, C250, C300, E250, E300, CLA, GLA, GLB, GLC, GLK, A180, C230, C280, C350, E200, E350, E500, CLK, SLK, SLC, CLS, EQA, EQB", "Clase S, GLE, GLS, ML, GL, Clase G, Clase V, Vito, Sprinter, S500, S400, S560, ML350, GL450, GLE450, G500, SL500, AMG GT, EQE, EQS, Metris, Viano, Clase R"],
+ "Volvo":["", "C30, S40, S60, V40, V60, XC40, EX30, C40, C70, V50, S70, EX40", "S80, S90, XC60, XC70, XC90, V70, V90, EX90"],
+ "Acura":["", "ILX, TSX, TLX, TL, Integra, RDX, ADX, RSX", "MDX, ZDX, RL, RLX, NSX"],
+ "Infiniti":["", "Q50, Q60, QX30, QX50, G37, G35, I30, FX", "QX60, QX70, QX80, FX35, JX35, Q70, QX55, QX4"],
+ "Lexus":["", "IS, ES, UX, NX, CT, RC, IS250, IS300, IS350, UX250h, NX200t, NX350h", "RX, GX, LX, LS, GS, RZ, TX, LC, RX350, GX460, LX570"],
+ "Lincoln":["", "MKZ, Corsair, MKC, LS, Zephyr", "Navigator, Aviator, Nautilus, MKX, Continental, MKT, MKS, Town Car, Mark LT"],
+ "Land Rover":["", "Evoque, Discovery Sport, Freelander, Range Rover Evoque", "Range Rover, Range Rover Sport, Velar, Discovery, Defender, LR2, LR3, LR4, Range Rover Velar"],
+ "Porsche":["", "Macan, 911, Boxster, Cayman, 718, Carrera", "Cayenne, Panamera, Taycan"],
+ "Tesla":["", "Model 3, Model Y", "Model S, Model X, Cybertruck"],
+ "Isuzu":["", "", "D-Max, ELF"],
+ "Jetour":["", "X50, Dashing, X70", "X70 Plus, X90, X90 Plus, T2"],
+ "Haval":["", "Jolion, H6", "H9"],
+ "GWM":["", "Ora 03, Ora", "Poer, Tank 300, Tank 500, Wingle"],
+ "Foton":["", "", "Tunland, View, Gratour, Aumark, Toano"],
+ "Leapmotor":["T03", "B10", "C10"],
+ "Zeekr":["", "001, 7X, X", "009"],
+ "Bestune":["", "T33, T55, T77, B70", "T99"],
+ "SEV":["E-Wan", "E-Nat", ""],
+ "Jaecoo":["", "5, 7", "8"],
+ "Exeed":["", "LX", "TXL, VX"],
+ "Jaguar":["", "XE, X-Type, F-Type, E-Pace", "XF, XJ, S-Type, F-Pace, I-Pace"],
+ "Alfa Romeo":["MiTo", "Giulia, Giulietta, Tonale, 147, 156, 159, Brera, 4C", "Stelvio"],
+ "Pontiac":["Matiz, G2", "G3, G4, G5, G6, Sunfire, Vibe, Grand Am, Solstice, Trans Sport", "Aztek, Torrent, Montana SV6, Bonneville, Grand Prix"],
+ "Hummer":["", "", "H2, H3"],
+ "Mercury":["", "Milan, Sable", "Mariner, Mountaineer, Villager"],
+ "Citroen":["C1, C2, C3", "C4, C-Elysee, DS3, Xsara", "Berlingo, C5 Aircross"],
+ "Saab":["", "9-3", "9-5"],
+ "Saturn":["", "Ion, Aura", "Vue, Outlook"],
+ "Genesis":["", "G70", "G80, G90, GV70, GV80"],
+ "FAW":["F1", "F5", "GF60"],
+ "Maserati":["", "Ghibli", "Levante, Quattroporte, GranTurismo, Grecale"]};
+const ALIAS={volkswagen:'VW',volks:'VW',mercedes:'Mercedes-Benz',benz:'Mercedes-Benz',chery:'Chirey',rover:'Land Rover',greatwall:'GWM'};
+// Nombres que se confunden con palabras comunes: piden también la marca
+const NEEDBRAND=new Set('fox,pop,joy,tipo,bravo,note,crown,vision,view,ora,fit,element,volt,flex,sedan,king,seal,song,han,sky,one'.split(','));
+// Los más comunes: si un error de dedo se parece a dos modelos, gana el que salga primero aquí
+const COMMON='versa,aveo,jetta,sentra,march,beat,spark,vento,polo,gol,civic,city,accord,corolla,yaris,rio,forte,accent,onix,cavalier,cruze,sonic,tsuru,tiida,kicks,xtrail,crv,hrv,rav4,camry,hilux,tacoma,ibiza,leon,focus,fiesta,figo,escape,explorer,duster,logan,kwid,swift,creta,tucson,sportage,seltos,tiguan,taos,trax,tracker,captiva,equinox,suburban,tahoe,teramont,journey,attitude,silverado,lobo,ranger,np300,frontier'.split(',');
+// -----------------------------------------------
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const key=t=>norm(t).replace(/[^a-z0-9]/g,'');
+const LIST=Object.entries(CARS).flatMap(([b,z])=>z.flatMap((m,i)=>m?m.split(', ').map(n=>({b,n,z:i,k:key(n),bk:key(b)})):[]));
+const BRANDS=new Map([...Object.keys(CARS).map(b=>[key(b),b]),...Object.entries(ALIAS)]);
+function grams(t){const w=norm(t).split(/[^a-z0-9]+/).filter(Boolean),g=new Set();for(let i=0;i<w.length;i++)for(let j=i,a='';j<Math.min(w.length,i+4);j++){a+=w[j];g.add(a)}return g}
+const needs=k=>/^\d+$/.test(k)||(k.length<=2&&!/^[aqx]\d$/.test(k))||NEEDBRAND.has(k);
+const isYear=k=>/^(19|20)\d\d$/.test(k);
+function dist(a,b){ // letras cambiadas, de más, de menos o volteadas
+  const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){const c=a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
+  return d[a.length][b.length]}
+const digits=t=>t.replace(/\D/g,'');
+function close(a,b){const n=Math.min(a.length,b.length);if(n<4||digits(a)!==digits(b))return 9;const e=dist(a,b);return e<=(n>=7?2:1)?e:9}
+const KEYS=new Set(LIST.map(c=>c.k));
+function brandsIn(g){
+  const r=new Set();for(const[k,b]of BRANDS)if(g.has(k))r.add(b);
+  if(!r.size)for(const w of g)if(!KEYS.has(w))for(const[k,b]of BRANDS)if(close(w,k)<9)r.add(b);
+  return r}
+const rank=k=>{const i=COMMON.indexOf(k);return i<0?999:i};
+function findCar(t){
+  const g=grams(t),order=[...g],br=brandsIn(g),hit=LIST.filter(c=>g.has(c.k)||g.has(c.bk+c.k));
+  const pick=l=>{
+    if(l.some(c=>!isYear(c.k)))l=l.filter(c=>!isYear(c.k));
+    const m=Math.max(...l.map(c=>c.k.length)),at=c=>Math.max(0,order.indexOf(c.k));
+    return{...l.filter(c=>c.k.length===m).sort((a,b)=>at(a)-at(b)||b.z-a.z)[0]}};
+  const own=hit.filter(c=>br.has(c.b)||g.has(c.bk+c.k)),free=hit.filter(c=>!needs(c.k));
+  const a=own.length?pick(own):null,b=free.length?pick(free):null,part=c=>[...br].some(x=>c.k.includes(key(x)));
+  if(b&&(!a||(b.k.length>a.k.length&&part(b))))return{...b,fix:br.size>0&&!br.has(b.b)&&!part(b)};
+  if(a)return a;
+  let best=null; // sin coincidencia exacta: el modelo más parecido, dentro de la marca si la escribió
+  for(const c of LIST){if(needs(c.k)||(br.size&&!br.has(c.b)))continue;
+    for(const w of g){if(BRANDS.has(w))continue;const e=close(w,c.k);if(e===9)continue;
+      if(!best||e<best.e||(e===best.e&&(c.k.length>best.k.length+3||(c.k.length>best.k.length-4&&(rank(c.k)<rank(best.k)||(rank(c.k)===rank(best.k)&&c.z>best.z))))))best={...c,e,w,fix:true}}}
+  return best}
+// Nombre correcto del modelo, conservando la versión que haya escrito el asesor. Devuelve también el año.
+function clean(t,c){
+  const bw=norm(c.b).split(/[^a-z0-9]+/).concat(c.bk,Object.keys(ALIAS).filter(k=>ALIAS[k]===c.b));
+  const w=t.trim().split(/\s+/);let n=-1,len=0;
+  for(let i=0;i<w.length;i++)for(let j=i+1;j<=Math.min(w.length,i+4);j++){const k=key(w.slice(i,j).join(''));if(k===c.w||k===c.k||k===c.bk+c.k){if(n<0){n=i;len=j-i}}}
+  if(n>=0)w.splice(n,len);
+  const year=w.find(x=>isYear(key(x)))||'';
+  const rest=w.filter(x=>{const k=key(x);return k&&x!==year&&!bw.includes(k)&&!BRANDS.has(k)&&close(k,c.bk)===9});
+  return{name:[needs(c.k)?c.b+' '+c.n:c.n,...rest].join(' ').slice(0,40),year}}
+const $=i=>document.getElementById(i);
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+// Fecha y hora: automáticas y bloqueadas, siempre con la hora del centro. El PDF usa "stamp", el momento en que se imprime, no lo que diga la casilla
+let stamp=new Date;
+const when=(d,o={})=>d.toLocaleString('es-MX',{timeZone:CENTER.tz,...o});
+const today=(d=new Date)=>when(d,{day:'2-digit',month:'2-digit',year:'numeric'})+' '+when(d,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const row=()=>({p:-1,l:0,q:1});
+const blank=()=>({size:-1,rows:[row()],d:0});
+let s=blank(),note='',car=null,notIt='';
+const R0=n=>Math.round(n+1e-6);
+const isRin=r=>r.p>=0&&PARTS[r.p][0].startsWith('Rin');
+// Pieza especial (sp): el asesor escribe la descripción y el precio sin hojalatería; el nivel lo sube igual que a las demás
+const has=r=>!!r.sp||r.p>=0,extra=r=>r.sp||isRin(r);
+const nameOf=r=>r.sp?r.t.trim():PARTS[r.p][0];
+const okb=r=>r.b>=1&&r.b<=99999;
+const price=r=>{if(!has(r)||(r.sp?!okb(r):s.size<0))return null;
+  let v=r.sp?r.b:PARTS[r.p][1]*SIZES[s.size].f;
+  for(let i=1;i<=r.l;i++)v*=GROW[i];
+  return R0(v)};
+const okq=r=>Number.isInteger(r.q)&&r.q>=1&&r.q<=20;
+function calc(){
+  const rows=s.rows.filter(has),good=rows.filter(okq);
+  const all=good.reduce((a,r)=>a+r.q,0),n=good.reduce((a,r)=>a+(r.sp&&!(price(r)>SPMIN)?0:r.q),0),max=TIERS.filter(t=>t[0]==='baño'?isBath():n>=t[0]).pop()[1];
+  const sub=good.reduce((a,r)=>a+(price(r)||0)*r.q,0);
+  return{rows,n,all,max,sub,bad:rows.length!==good.length};
+}
+// Baño de pintura: todas las piezas menos los rines. Conserva lo ya capturado; si se vuelve a presionar, regresa a lo que había
+const BATH=PARTS.map((_,k)=>k).filter(k=>!PARTS[k][0].startsWith('Rin'));
+// Con 2 o 3 puertas el baño completo no lleva puertas traseras
+const rear=k=>PARTS[k][0].startsWith('Puerta tras.'),need=n=>BATH.filter(k=>n!==3||!rear(k));
+const isBath=()=>need(s.doors).every(k=>s.rows.some(r=>r.p===k));
+let before=null,bathed=null;
+function redo(){note='';say('');drawRows();update();dirty()}
+function bath(){
+  if(isBath()){bathed=s.rows;s.rows=[...(before||[]).filter(r=>r.p>=0&&!isRin(r)),...s.rows.filter(extra)];before=null;s.doors=0;if(!s.rows.length)s.rows=[row()];redo()}
+  else fill(5)} // arranca en 4 o 5 puertas; si es de 2 o 3, el asesor lo cambia
+function fill(n){
+  if(!isBath())before=s.rows.map(r=>({...r}));
+  const old=[...s.rows,...(bathed||[])];s.doors=n;bathed=old;
+  s.rows=[...need(n).map(k=>old.find(r=>r.p===k)||{p:k,l:0,q:1}),...s.rows.filter(extra)].slice(0,MAXROWS);redo()}
+function drawDoors(){
+  const on=isBath();$('doors').hidden=!on;
+  [5,3].forEach(n=>$('door'+n).setAttribute('aria-pressed',on&&(s.doors===3?3:5)===n))}
+function drawSizes(){
+  const t=$('auto').value.trim();
+  $('sizes').innerHTML=SIZES.map((z,i)=>`<button type="button" id="size${i}" aria-pressed="${s.size===i}"${!t||(car&&car.z!==i)?' disabled':''}><b>${z.n}</b><span>${z.e}</span></button>`).join('');
+  const short=!car&&!notIt&&LIST.some(c=>needs(c.k)&&!isYear(c.k)&&key(t)===c.k);
+  $('ex').textContent=!t?'Para cotizar, escribe el modelo: la armadora y el tamaño salen solos.':car?(car.fix?'Lo tomé como ':'')+`${car.b} ${car.n}: ${SIZES[car.z].n.toLowerCase()} según el catálogo. El tamaño queda fijo.`:short?'Escribe también la marca, para saber cuál es.':'No está en el catálogo: escribe la armadora y elige el tamaño. En el PDF saldrá "asignado por el asesor".';
+  if(car&&car.fix){const b=document.createElement('button');b.type='button';b.id='noes';b.textContent='No es ese';$('ex').append(' ',b)}
+  $('ex').className=t&&!car?'warn':'';
+}
+function setCar(){
+  const t=$('auto').value,m=t.trim()&&key(t)!==notIt?findCar(t):null;if(key(t)!==notIt)notIt='';
+  if(m)s.size=m.z;else if(car||!t.trim())s.size=-1;
+  if(m)$('marca').value=m.b;else if(car)$('marca').value='';
+  car=m;$('marca').readOnly=!!m||!t.trim();drawSizes();update();
+}
+function levelCell(i){
+  const r=s.rows[i],lv=!has(r)?[]:LEVELS.slice(0,r.sp?4:PARTS[r.p][2]);
+  return `<select id="l${i}" aria-label="Hojalatería, renglón ${i+1}"${lv.length<2?' disabled':''}>${!has(r)?'<option></option>':lv.map((_,k)=>`<option value="${k}"${k===r.l?' selected':''}>${LEVELS[k]}</option>`).join('')}</select>`;
+}
+function drawRows(){
+  $('rows').innerHTML=s.rows.map((r,i)=>`<tr${r.sp?' class="sp"':''}><td>${r.sp?`<input id="e${i}" aria-label="Descripción de la pieza especial, renglón ${i+1}" maxlength="30" placeholder="Describe la pieza" autocomplete="off">`:`<select id="p${i}" aria-label="Pieza, renglón ${i+1}"><option value="-1"></option>${PARTS.map((p,k)=>`<option value="${k}"${k===r.p?' selected':''}>${p[0]}</option>`).join('')}</select>`}</td><td id="c${i}">${levelCell(i)}</td><td><input id="q${i}" aria-label="Cantidad, renglón ${i+1}" inputmode="numeric" maxlength="4" value="${!has(r)?'':Number.isFinite(r.q)?r.q:''}"></td><td class="m" id="u${i}">${r.sp?`<input id="v${i}" aria-label="Precio unitario sin hojalatería, renglón ${i+1}" inputmode="decimal" maxlength="10" placeholder="Precio" autocomplete="off">`:''}</td><td class="m t" id="a${i}"></td><td><button class="del" id="x${i}" type="button" aria-label="Quitar renglón ${i+1}">×</button></td></tr>`).join('');
+  s.rows.forEach((r,i)=>{if(r.sp){$('e'+i).value=r.t;$('v'+i).value=Number.isFinite(r.b)?r.b:''}});
+}
+// Para cotizar basta el modelo (y el tamaño, si no está en el catálogo): sin eso no se capturan piezas. Lo ya capturado se conserva
+function lock(){
+  const no=s.size<0;
+  s.rows.forEach((r,i)=>{['p','e','v','q'].forEach(k=>{const e=$(k+i);if(e)e.disabled=no});const l=$('l'+i);l.disabled=no||l.options.length<2});
+  $('add').disabled=no||s.rows.length>=MAXROWS;$('addsp').disabled=no||s.rows.length>=MAXROWS||s.rows.filter(r=>r.sp).length>=8;
+  $('rows').classList.toggle('off',no);$('bath').disabled=no;[5,3].forEach(n=>$('door'+n).disabled=no)}
+function update(){
+  const c=calc();
+  if(s.d>c.max){note=s.d===.2?'Quité el 20%: es solo con el baño de pintura completo.':'Quité el descuento: ya no alcanza el número de piezas.';s.d=0}
+  s.rows.forEach((r,i)=>{const p=price(r),f=n=>money(n).replace('.00','');
+    if(!r.sp)$('u'+i).textContent=p===null?'':f(p);$('a'+i).textContent=!has(r)?'':p===null?(r.sp?'Falta precio':'Falta auto'):okq(r)?f(p*r.q):'Cantidad'});
+  $('sizes').classList.toggle('need',s.size<0&&c.rows.length>0);
+  $('bath').setAttribute('aria-pressed',isBath());drawDoors();lock();
+  $('rin').textContent=[s.rows.some(r=>isRin(r)&&r.l<2)?'Rin: si lleva reparación, se considera daño medio.':'',s.rows.some(r=>r.sp)?'Pieza especial: escribe el precio neto sin hojalatería. El nivel lo sube solo y se ve en el importe. Cuenta para el descuento si vale más de $999.':''].filter(Boolean).join(' ');
+  $('disc').innerHTML=TIERS.map((t,i)=>`<button type="button" id="d${i}" aria-pressed="${s.d===t[1]}"${t[1]>c.max?' disabled':''}>${t[1]?Math.round(t[1]*100)+'%':'Ninguno'}${t[1]?`<small>${t[0]==='baño'?'baño de pintura':t[0]===5?'5 o más piezas':'desde '+t[0]+' piezas'}</small>`:''}</button>`).join('');
+  $('dmsg').textContent=note||(c.max?`Con ${isBath()?'el baño de pintura':c.n+' piezas'} puedes dar hasta ${Math.round(c.max*100)}%. Tú decides si lo aplicas.`:'Se libera a partir de 3 piezas.');
+  const off=Math.round(c.sub*s.d*100)/100;
+  $('sum').innerHTML=`<dt>Piezas</dt><dd>${c.all}</dd><dt>Subtotal</dt><dd>${money(c.sub)}</dd>`+(s.d?`<dt>Descuento (${Math.round(s.d*100)}%)</dt><dd>-${money(off)}</dd>`:'');
+  $('total').textContent=money(c.sub-off);drawAuto();
+}
+function drawAuto(){$('auto2').replaceChildren(...autoNotes().map(t=>{const e=document.createElement('li');e.textContent=t;return e}))}
+function say(t,bad){$('msg').textContent=t;$('msg').className=bad?'bad':''}
+function all(){drawSizes();drawRows();update()}
+
+$('auto').addEventListener('input',()=>{note='';say('');setCar()});
+$('auto').addEventListener('change',()=>{if(!car)return;const f=$('auto'),r=clean(f.value,car);f.dataset.raw=f.value;f.value=r.name;if(r.year&&!$('anio').value)$('anio').value=r.year});
+$('ex').addEventListener('click',e=>{if(e.target.id!=='noes')return;const f=$('auto'),raw=f.dataset.raw||f.value;f.value=raw;notIt=key(raw);setCar();$('marca').focus()});
+$('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||car)return;s.size=+b.id.slice(4);say('');drawSizes();$('size'+s.size).focus();update()});
+$('rows').addEventListener('change',e=>{
+  const k=e.target.id[0],i=+e.target.id.slice(1),r=s.rows[i];if('qev'.includes(k))return;note='';say('');
+  if(k==='p'){const was=r.p;r.p=+e.target.value;r.l=0;if(r.p<0||was<0){r.q=1;$('q'+i).value=r.p<0?'':1}$('c'+i).innerHTML=levelCell(i)}
+  else r.l=+e.target.value;
+  update()});
+function addRow(){
+  if(s.rows.length>=MAXROWS)return;s.rows.push(row());note='';say('');drawRows();update();$('p'+(s.rows.length-1)).focus()}
+function addSpecial(){
+  if($('addsp').disabled)return;if(s.rows.length===1&&!has(s.rows[0]))s.rows=[];
+  s.rows.push({p:-1,sp:1,t:'',b:NaN,l:0,q:1});note='';say('');drawRows();update();dirty();$('e'+(s.rows.length-1)).focus()}
+$('addsp').addEventListener('click',addSpecial);
+$('add').addEventListener('click',addRow);$('bath').addEventListener('click',bath);[5,3].forEach(n=>$('door'+n).addEventListener('click',()=>fill(n)));
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;
+  s.rows.splice(+b.id.slice(1),1);if(!s.rows.length)s.rows.push(row());note='';say('');drawRows();update();$('add').focus()});
+$('rows').addEventListener('input',e=>{const k=e.target.id[0],sr=s.rows[+e.target.id.slice(1)];
+  if(k==='e'){sr.t=e.target.value;say('');drawAuto();return}
+  if(k==='v'){const t=e.target.value.replace(/[$,\s]/g,'');sr.b=/^\d+(\.\d{1,2})?$/.test(t)?Number(t):NaN;note='';say('');update();return}
+  if(k!=='q')return;note='';say('');s.rows[+e.target.id.slice(1)].q=/^\s*\d+(\.\d+)?\s*$/.test(e.target.value)?Number(e.target.value):NaN;update()});
+// Enter pasa al siguiente campo, como en Excel
+document.querySelector('main').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();
+  const id=e.target.id,q=/^q(\d+)$/.exec(id);
+  if(q){const n=+q[1]+1;if(n<s.rows.length)($('p'+n)||$('e'+n)).focus();else if(has(s.rows[n-1]))addRow();return}
+  const ev=/^([ev])(\d+)$/.exec(id);if(ev){$((ev[1]==='e'?'v':'q')+ev[2]).focus();return}
+  const k=FIELDS.indexOf(id);if(k<0)return;
+  let n=k+1;while(n<FIELDS.length&&$(FIELDS[n]).readOnly)n++;
+  if(n<FIELDS.length)$(FIELDS[n]).focus();else $(!$('auto').value.trim()?'auto':s.size<0?'size0':$('p0')?'p0':'e0').focus()});
+$('disc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;note='';s.d=TIERS[+b.id.slice(1)][1];const id=b.id;update();$(id).focus()});
+setInterval(()=>$('fecha').value=today(),5000);
+let saved=true,ask=false;
+const dirty=()=>{saved=false;ask=false;$('nueva').textContent='Nueva orden'};
+document.querySelector('main').addEventListener('input',dirty);$('sizes').addEventListener('click',dirty);$('disc').addEventListener('click',dirty);$('rows').addEventListener('click',e=>{if(e.target.closest('.del'))dirty()});
+$('nueva').addEventListener('click',()=>{
+  if(!saved&&!ask){ask=true;$('nueva').textContent='Sí, borrar';say('Esta orden no se ha impreso. ¿La borro?',1);return}
+  ask=false;saved=true;$('nueva').textContent='Nueva orden';
+  s=blank();before=bathed=null;note='';const keep={asesor:$('asesor').value};ALLF.forEach(f=>$(f).value=keep[f]||'');$('fecha').value=today();car=null;notIt='';$('marca').readOnly=true;say('');all();scrollTo(0,0);$('ot').focus()});
+$('asesor').addEventListener('change',()=>{try{localStorage.setItem('asesor',$('asesor').value)}catch{}});
+
+const cents=n=>Math.round((n+Number.EPSILON)*100)/100;
+// Comentario automático: cada pieza especial con hojalatería explica por qué el importe no es el precio unitario
+const autoNotes=()=>s.rows.filter(r=>r.sp&&r.l>0&&okb(r)&&clean1(r.t)).map(r=>`El precio unitario de ${clean1(r.t)} sin hojalatería es de ${money(r.b)}. El importe total corresponde con daño de hojalatería ${LEVELS[r.l].toLowerCase()}${okq(r)&&r.q>1?`, por ${r.q} piezas`:''}.`);
+// Escribe los comentarios y devuelve cuánto ocuparon. Si no caben en maxH, junta los renglones del asesor y achica la letra; los automáticos nunca se cortan
+function comments(d,T,t,x,y,w,maxH){
+  const auto=autoNotes();if(!t&&!auto.length)return 0;
+  let l=[],S=9,lh=4.2;
+  for(const [size,join] of [[9,0],[9,1],[8.5,1],[8,1],[7.5,1],[7,1],[6.5,1],[6,1]]){
+    S=size;lh=size*.467;d.setFont('helvetica','normal');d.setFontSize(size);
+    l=[...auto.flatMap(q=>d.splitTextToSize(q,w)),...(t?d.splitTextToSize(join?t.replace(/\s*\n\s*/g,' / '):t,w).slice(0,8):[])];
+    if(4.8+(l.length-1)*lh<=maxH)break}
+  T('COMENTARIOS',x,y,{b:1});l.forEach((q,i)=>T(q,x,y+4.8+i*lh,{s:S}));return 4.8+(l.length-1)*lh}
+function makePDF(){
+  const c=calc(),off=Math.round(c.sub*s.d*100)/100,d=new jspdf.jsPDF({unit:'mm',format:'letter',compress:true});
+  const L=15,R=200.9,M=113,blue=CENTER.rgb,ink=[0,0,0],v=f=>$(f).value.trim();
+  const T=(t,x,y,o={})=>{
+    d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(o.s||9);d.setTextColor(...(o.c||ink));t=String(t);
+    if(o.w&&d.getTextWidth(t)>o.w){while(t&&d.getTextWidth(t+'...')>o.w)t=t.slice(0,-1);t+='...'}
+    d.text(t,x,y,{align:o.a||'left'});return d.getTextWidth(t)};
+  const rule=(x,y,x2,w,col)=>{d.setDrawColor(...col);d.setLineWidth(w);d.line(x,y,x2,y)};
+  const w=Math.min(18*CENTER.ratio,40),h=w/CENTER.ratio;d.addImage($('logo'),'PNG',L,21-h/2,w,h);
+  d.setFont('helvetica','bold');d.setFontSize(18);const libre=R-d.getTextWidth('ORDEN DE PARTICULAR')-L-w-9;d.setFontSize(13);const zn=Math.min(13,13*libre/d.getTextWidth(CENTER.name)); // el nombre nunca toca el título
+  T(CENTER.name,L+w+4,22.6,{b:1,s:zn,c:blue});
+  T('ORDEN DE PARTICULAR',R,21.8,{b:1,s:18,c:blue,a:'right'});T('PRESUPUESTO',R,28.6,{b:1,s:14,c:[75,75,75],a:'right'});
+  rule(L,34,R,.8,blue);
+  const half=(k,t,x,y,mx)=>{const z=T(k+': ',x,y,{b:1});T(t,x+z+1,y,{w:mx-x-z-2})};
+  [['FECHA',today(stamp)+' h','CLIENTE',v('cliente')],['ASESOR',v('asesor'),'TELÉFONO',v('tel')],['ARMADORA',v('marca'),'MODELO',v('auto')],['AÑO MODELO',v('anio'),'COLOR',v('color')],['PLACAS',v('placas'),'TAMAÑO',SIZES[s.size].n+(car?'':' (asignado por el asesor)')]].forEach((q,i)=>{
+    const y=51.5+i*6.5;half(q[0],q[1],L,y,M-3);if(q[2])half(q[2],q[3],M,y,R)});
+  T('OT: '+(v('ot')||'________'),L,43.2,{s:18,b:1,w:R-L});
+  let y=84;d.setFillColor(...blue);d.rect(L,y,R-L,7,'F');
+  const H={b:1,s:8.5,c:[255,255,255]},X2=[17,84,130,164,198.9];
+  T('PIEZA',X2[0],y+4.8,H);T('HOJALATERÍA',X2[1],y+4.8,H);T('CANT.',X2[2],y+4.8,{...H,a:'center'});T('P. UNITARIO',X2[3],y+4.8,{...H,a:'right'});T('IMPORTE',X2[4],y+4.8,{...H,a:'right'});
+  y+=7;
+  const RH=Math.min(7,84/c.rows.length),FS=Math.min(9,RH*2.5),B=RH/2+FS*.145,fit=(t,w)=>{d.setFont('helvetica','normal');d.setFontSize(FS);return Math.min(FS,FS*w/d.getTextWidth(t))};
+  c.rows.forEach((r,i)=>{const p=price(r);if(i%2===0){d.setFillColor(245,245,245);d.rect(L,y,R-L,RH,'F')}
+    const nm=(r.sp?clean1(r.t):nameOf(r)).toUpperCase();T(nm,X2[0],y+B,{s:fit(nm,64)});T(LEVELS[r.l].toUpperCase(),X2[1],y+B,{s:FS});T(r.q,X2[2],y+B,{a:'center',s:FS});T(money(r.sp?r.b:p),X2[3],y+B,{a:'right',s:FS});T(money(p*r.q),X2[4],y+B,{a:'right',s:FS});
+    y+=RH;rule(L,y,R,.2,[219,219,219])});
+  y+=11;const S=130.9;const cy=y,ch=comments(d,T,v('notas'),L,y,105,245-y);
+  if(s.d){T('Subtotal',S,y,{s:10});T(money(c.sub),R,y,{s:10,a:'right'});y+=6.5;
+    T('Descuento ('+Math.round(s.d*100)+'%)',S,y,{s:10});T('-'+money(off),R,y,{s:10,a:'right'});y+=1.8}
+  rule(S,y,R,.6,blue);y+=5.4;
+  T('TOTAL',S,y,{b:1,s:13,c:blue});T(money(c.sub-off),R,y,{b:1,s:13,c:blue,a:'right'});
+  T('Precios netos: el total ya incluye IVA.',R,y+6,{s:8.5,a:'right'});
+  y=Math.max(y+40,158,cy+ch+10);
+  [['Asesor',v('asesor'),30],['Cliente',v('cliente'),120.9]].forEach(q=>{rule(q[2],y,q[2]+65,.2,ink);T(q[0],q[2]+32.5,y+4,{s:8.5,a:'center'});if(q[1])T(q[1],q[2]+32.5,y+9,{b:1,s:8,a:'center',w:64})});
+  // Aceptación del cliente, abajo de su nombre
+  d.setFont('helvetica','normal');d.setFontSize(7.5);
+  d.splitTextToSize('Al llevar firma del cliente, el cliente acepta la reparación de esta orden de particular, autorizando el presupuesto, los precios y las descripciones aquí plasmadas.',80).forEach((q,i)=>T(q,153.4,y+13.4+i*3.3,{s:7.5,c:[75,75,75],a:'center'}));
+  const lo=y+27>274;T('Generado: '+when(stamp),lo?62.5:(L+R)/2,lo?y+16:y+27,{b:1,s:7.5,c:ink,a:'center'});
+  if(lugar)T(lugar,L,277,{s:7,c:[75,75,75],w:R-L});
+  return d;
+}
+let dl=null;if(self.claude?.use)claude.use('downloads').then(x=>dl=x).catch(()=>{});
+const clean1=t=>t.replace(/[^\x20-\x7E\xA1-\xFF]/g,'').replace(/\s+/g,' ').trim(); // solo letras que el PDF sabe escribir
+function ready(){ // revisa la orden antes de sacar cualquier PDF
+  const c=calc();
+  if(!/[\p{L}\d]/u.test($('ot').value)){say('Falta el número de OT: va en la hoja y en el nombre del archivo.',1);$('ot').focus();return false}
+  const falta=(f,t)=>{if(/[\p{L}\d]/u.test($(f).value))return false;say(t+' Para cotizar no hace falta, pero para imprimir sí.',1);$(f).focus();return true};
+  if(falta('asesor','Falta el nombre del asesor.')||falta('cliente','Falta el nombre del cliente.')||falta('tel','Falta el teléfono del cliente.'))return false;
+  if(!$('auto').value.trim()){say('Falta el modelo del auto.',1);$('auto').focus();return false}
+  if(falta('marca','Falta la armadora.')||falta('anio','Falta el año modelo.'))return false;
+  const y=$('anio').value.trim();if(y&&!(isYear(y)&&+y<=new Date().getFullYear()+1)){say('Revisa el año modelo: deben ser 4 números.',1);$('anio').focus();return false}
+  if(falta('color','Falta el color del auto.')||falta('placas','Faltan las placas.'))return false;
+  if(s.size<0){say('Falta elegir el tamaño del auto.',1);$('size0').focus();return false}
+  if(!c.rows.length){say('Falta agregar al menos una pieza.',1);($('p0')||$('e0')).focus();return false}
+  for(let i=0;i<s.rows.length;i++){const r=s.rows[i];if(!r.sp)continue;
+    if(!clean1(r.t)){say('Falta la descripción de la pieza especial.',1);$('e'+i).focus();return false}
+    if(!okb(r)){say('Falta el precio de la pieza especial: de 1 a 99,999 pesos.',1);$('v'+i).focus();return false}}
+  if(c.bad){say('Revisa las cantidades: deben ser de 1 a 20, sin decimales.',1);return false}
+  if(!self.jspdf){say('No cargó el generador de PDF. Revisa tu internet y vuelve a abrir la página.',1);return false}
+  if(!dl&&self.claude?.use){say('La descarga no está disponible en esta vista. Usa el archivo de la orden en tu navegador.',1);return false}
+  stamp=new Date;$('fecha').value=today(stamp);return true}
+const fileName=()=>'Presupuesto particular OT '+$('ot').value.replace(/[^\p{L}\d _-]/gu,' ').replace(/\s+/g,' ').trim()+'.pdf'; // siempre con el número de OT capturado
+const put=async(x,n)=>{x.setProperties({title:n.slice(0,-4)});if(dl)await dl.save({filename:n,data:x.output('blob')});else x.save(n)};
+const done=()=>{saved=true;ask=false;$('nueva').textContent='Nueva orden'};
+// Imprimir: primero se registra la orden (de ahí sale el correo a administración) y solo entonces baja la hoja del cliente
+const ayuda=()=>{const a=navigator.userAgent;
+  if(/iPhone|iPad/.test(a)||(/Macintosh/.test(a)&&navigator.maxTouchPoints>1))return'En tu iPhone o iPad: Ajustes, Privacidad y seguridad, Localización, Sitios web de Safari, y escoge "Al usar la app".';
+  if(/Android/.test(a))return'Pica el ícono junto a la dirección de la página, luego Permisos, Ubicación y Permitir. Revisa también que el GPS esté prendido.';
+  if(/Macintosh/.test(a)&&/Safari/.test(a)&&!/Chrome|Firefox/.test(a))return'En Safari: Ajustes, Sitios web, Ubicación, y pon esta página en Permitir. Si sigue igual, en la manzanita: Ajustes del Sistema, Privacidad y seguridad, Localización, y prende Safari.';
+  return'Pica el ícono junto a la dirección de la página, busca Ubicación y escoge Permitir.'};
+// Borrador en este aparato: si recargan la página, la captura sigue ahí. Se borra al imprimir, con "Nueva orden" o a las 12 horas
+const BK='orden-'+CENTER.id;
+const borrador=()=>{try{const d=JSON.parse(localStorage.getItem(BK));if(d&&Date.now()-d.t<432e5)return d;localStorage.removeItem(BK)}catch{}};
+setInterval(()=>{try{if(saved)localStorage.removeItem(BK);else localStorage.setItem(BK,JSON.stringify({v:5,t:Date.now(),s,f:Object.fromEntries(ALLF.map(f=>[f,$(f).value]))}))}catch{}},1000);
+let lugar='',busy=false,sentKey='',sentId='';
+const ubicar=()=>new Promise(ok=>{
+  if(!navigator.geolocation)return ok({error:'sin servicio'});
+  navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lng:p.coords.longitude,m:Math.round(p.coords.accuracy)}),e=>ok({negada:e.code===1,error:'no disponible'}),{enableHighAccuracy:true,timeout:12000,maximumAge:60000})});
+const orden=()=>({centro:CENTER.id,f:Object.fromEntries(ALLF.filter(k=>k!=='fecha').map(k=>[k,$(k).value.trim()])),catalogo:!!car,
+  s:{size:s.size,d:s.d,doors:s.doors||0,rows:s.rows.filter(has).map(r=>r.sp?{sp:1,t:clean1(r.t),b:r.b,l:r.l,q:r.q}:{n:PARTS[r.p][0],l:r.l,q:r.q})},
+  total:Math.round((calc().sub-Math.round(calc().sub*s.d*100)/100)*100)/100});
+$('pdf').addEventListener('click',async()=>{
+  if(busy||!ready())return;
+  busy=true;$('pdf').disabled=true;$('pdf').textContent='Enviando…';say('Revisando la ubicación. Si te pide permiso, acéptalo.');
+  try{
+    const o=orden(),k=JSON.stringify(o);if(k!==sentKey){sentKey=k;sentId=crypto.randomUUID()} // si se reintenta la misma orden, no se manda dos veces
+    const u=await ubicar();
+    if(u.negada){say('Para imprimir hay que permitir la ubicación. '+ayuda()+' Si recargas la página, no se pierde lo que capturaste.',1);return}
+    say('Registrando la orden…');
+    let j;try{const x=await fetch(ENVIO,{method:'POST',body:JSON.stringify({...o,id:sentId,ubicacion:u}),signal:AbortSignal.timeout(60000)});j=await x.json()}
+    catch(e){say('No se pudo registrar la orden, por eso no se imprimió. Revisa tu internet y vuelve a intentar.',1);return}
+    if(!j.ok){say(j.error||'No se pudo registrar la orden, por eso no se imprimió.',1);return}
+    stamp=new Date(j.hora);lugar=j.pie||(j.lugar?'Ubicación aproximada: '+j.lugar:'');
+    await put(makePDF(),fileName());done();say('Orden registrada. Ya se descargó la hoja del cliente: imprímela y pide su firma.')
+  }catch(e){say('La orden sí se registró, pero no se descargó el PDF. Vuelve a picar Imprimir PDF.',1)}
+  finally{busy=false;$('pdf').disabled=false;$('pdf').textContent='Imprimir PDF'}});
+
+function start(d){
+  if(d&&d.s){s=d.s;s.rows=s.rows.filter(has).slice(0,MAXROWS);if(!s.rows.length)s.rows.push(row());s.rows.forEach(r=>{if(r.b===null)r.b=NaN;if(!(d.v>=2)||r.l<0)r.l=0;if(r.q===null)r.q=NaN})}
+  $('fecha').value=today();try{$('asesor').value=localStorage.getItem('asesor')||''}catch{}
+  if(d&&d.f)ALLF.forEach(f=>{if(d.f[f]!=null)$(f).value=d.f[f]});
+  $('fecha').value=today();drawRows();const keepBrand=$('marca').value;setCar();if(!car&&$('auto').value.trim())$('marca').value=keepBrand;
+  all();
+}
+window.claude?.hot?.snapshot(()=>({v:5,s,f:Object.fromEntries(ALLF.map(f=>[f,$(f).value]))}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):(d=>{start(d);if(d)saved=false})(borrador());
+}
+</script>
+</body>
+</html>
