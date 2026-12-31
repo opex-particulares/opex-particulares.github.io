@@ -414,16 +414,17 @@ function makePDF(cot){
   c.rows.forEach((r,i)=>{const p=price(r);if(i%2===0){d.setFillColor(245,245,245);d.rect(L,y,R-L,RH,'F')}
     const nm=(r.sp?clean1(r.t):nameOf(r)).toUpperCase();T(nm,X2[0],y+B,{s:fit(nm,64)});T(LEVELS[r.l].toUpperCase(),X2[1],y+B,{s:FS});T(r.q,X2[2],y+B,{a:'center',s:FS});T(money(r.sp?r.b:p),X2[3],y+B,{a:'right',s:FS});T(money(p*r.q),X2[4],y+B,{a:'right',s:FS});
     y+=RH;rule(L,y,R,.2,[219,219,219])});
-  y+=11;const S=130.9;const cy=y,ch=comments(d,T,v('notas'),L,y,105,245-y);
+  y+=11;const S=130.9;const cy=y,ch=comments(d,T,v('notas'),L,y,105,(cot?222:245)-y);
   if(s.d){T('Subtotal',S,y,{s:10});T(money(c.sub),R,y,{s:10,a:'right'});y+=6.5;
     T('Descuento ('+Math.round(s.d*100)+'%)',S,y,{s:10});T('-'+money(off),R,y,{s:10,a:'right'});y+=1.8}
   rule(S,y,R,.6,blue);y+=5.4;
   T('TOTAL',S,y,{b:1,s:13,c:blue});T(money(c.sub-off),R,y,{b:1,s:13,c:blue,a:'right'});
   T('Precios netos: el total ya incluye IVA.',R,y+6,{s:8.5,a:'right'});
-  if(cot){y=Math.max(y+22,cy+ch+12);rule(L,y,R,.2,[219,219,219]);
-    T('COTIZACIÓN VÁLIDA POR 30 DÍAS',(L+R)/2,y+7.5,{b:1,s:12,c:blue,a:'center'});
-    T('Para autorizar su cotización, su asesor requiere realizarle su presupuesto formal.',(L+R)/2,y+13.5,{s:10,a:'center'});
-    T('Generado: '+when(stamp),(L+R)/2,y+20,{b:1,s:7.5,a:'center'});return d}
+  if(cot){y=Math.max(y+16,cy+ch+8);const aviso='Para autorizar los trabajos aquí descritos, es indispensable que su asesor le entregue el presupuesto formal de Orden de Particular y que usted lo firme de conformidad.';
+    d.setFont('helvetica','bold');d.setFontSize(15);const q=d.splitTextToSize(aviso,R-L-14),hh=q.length*6.8+15.5;
+    d.setDrawColor(...blue);d.setLineWidth(.8);d.rect(L,y,R-L,hh);T('COTIZACIÓN VÁLIDA POR 30 DÍAS',(L+R)/2,y+8,{b:1,s:13,c:blue,a:'center'});
+    q.forEach((t,n)=>T(t,(L+R)/2,y+16.5+n*6.8,{b:1,s:15,a:'center'}));
+    T('Generado: '+when(stamp),(L+R)/2,y+hh+5,{b:1,s:7.5,a:'center'});return d}
   y=Math.max(y+40,158,cy+ch+10);
   [['Asesor',v('asesor'),30],['Cliente',v('cliente'),120.9]].forEach(q=>{rule(q[2],y,q[2]+65,.2,ink);T(q[0],q[2]+32.5,y+4,{s:8.5,a:'center'});if(q[1])T(q[1],q[2]+32.5,y+9,{b:1,s:8,a:'center',w:64})});
   // Aceptación del cliente, abajo de su nombre
