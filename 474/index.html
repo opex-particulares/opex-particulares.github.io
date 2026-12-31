@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <title>Orden de particular 474</title>
-<meta name="claude:search" content="Cotizador y orden de trabajo para clientes particulares de un taller de hojalatería y pintura. El asesor escribe el modelo, la armadora y el tamaño salen de un catálogo, y llena una tabla tipo Excel con piezas y nivel de hojalatería, ve el precio neto, aplica el descuento liberado por número de piezas y descarga la orden en PDF. Formulario blanco con azul y el logotipo de 474 Automotriz.">
+<meta name="claude:search" content="Cotizador y orden de trabajo para clientes particulares de un taller de hojalatería y pintura. El asesor escribe el modelo, la armadora y el tamaño salen de un catálogo, y llena una tabla tipo Excel con piezas y nivel de hojalatería, ve el precio neto, aplica el descuento liberado por número de piezas y descarga la orden en PDF. Lleva el logotipo y el color del taller.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
@@ -30,9 +30,9 @@ button:disabled{cursor:not-allowed;color:var(--soft);border-style:dashed}
 header{background:#fff;color:#333a44}
 header .in{padding-top:14px}
 .brand{display:flex;align-items:center;gap:18px;padding-bottom:10px;border-bottom:3px solid var(--blue)}
-.brand img{width:clamp(64px,9vw,84px);height:auto;display:block;flex:none}
-.brand p{margin:0;font-weight:800;font-size:clamp(17px,2.4vw,22px);color:#0267f3;flex:1}
-.brand h1{color:#0267f3;text-align:end;font-size:clamp(22px,3.6vw,32px)}
+.brand img{height:clamp(47px,6.6vw,62px);width:auto;max-width:150px;object-fit:contain;display:block;flex:none}
+.brand p{margin:0;font-weight:800;font-size:clamp(17px,2.4vw,22px);color:var(--text);flex:1}
+.brand h1{color:var(--text);text-align:end;font-size:clamp(22px,3.6vw,32px)}
 @media(max-width:640px){.brand{gap:12px}.brand p{font-size:15px;line-height:1.2}.brand h1{font-size:20px;max-width:8em}}
 </style>
 <header><div class="in"><div class="brand"><img id="logo" alt="Logotipo de 474 AUTOMOTRIZ" src="logo.png"><p>474 AUTOMOTRIZ</p><h1>Orden de particular</h1></div></div></header>
@@ -393,8 +393,9 @@ function makePDF(){
     if(o.w&&d.getTextWidth(t)>o.w){while(t&&d.getTextWidth(t+'...')>o.w)t=t.slice(0,-1);t+='...'}
     d.text(t,x,y,{align:o.a||'left'});return d.getTextWidth(t)};
   const rule=(x,y,x2,w,col)=>{d.setDrawColor(...col);d.setLineWidth(w);d.line(x,y,x2,y)};
-  const h=18,w=h*CENTER.ratio;d.addImage($('logo'),'PNG',L,12,w,h);
-  T(CENTER.name,L+w+4,22.6,{b:1,s:13,c:blue});
+  const w=Math.min(18*CENTER.ratio,40),h=w/CENTER.ratio;d.addImage($('logo'),'PNG',L,21-h/2,w,h);
+  d.setFont('helvetica','bold');d.setFontSize(18);const libre=R-d.getTextWidth('ORDEN DE PARTICULAR')-L-w-9;d.setFontSize(13);const zn=Math.min(13,13*libre/d.getTextWidth(CENTER.name)); // el nombre nunca toca el título
+  T(CENTER.name,L+w+4,22.6,{b:1,s:zn,c:blue});
   T('ORDEN DE PARTICULAR',R,21.8,{b:1,s:18,c:blue,a:'right'});T('PRESUPUESTO',R,28.6,{b:1,s:14,c:[75,75,75],a:'right'});
   rule(L,34,R,.8,blue);
   const half=(k,t,x,y,mx)=>{const z=T(k+': ',x,y,{b:1});T(t,x+z+1,y,{w:mx-x-z-2})};
