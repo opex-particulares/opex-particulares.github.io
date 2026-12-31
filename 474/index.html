@@ -102,6 +102,7 @@ dd{margin:0;text-align:end;font-weight:600}
 #pdf{background:var(--blue);border-color:var(--blue);color:#fff;font-size:19px;font-weight:800;min-height:54px;padding-inline:34px}
 #msg{margin:0;font-weight:600;flex:1 0 100%}#msg:empty{display:none}#msg.bad{color:var(--warn)}
 @media(max-width:760px){.tot{grid-template-columns:minmax(0,1fr)}.big{flex:1 0 100%;justify-content:space-between}#pdf{flex:1 0 100%;order:-1}.big{order:-2}#msg{order:-3}#nueva{flex:1}}
+#rows.off td,#rows.off select,#rows.off input{background:var(--bg);cursor:not-allowed}
 </style>
 <section class="tot">
 <div><h2>Descuento opcional</h2><div class="disc" id="disc"></div><p id="dmsg" aria-live="polite"></p></div>
@@ -288,7 +289,7 @@ function drawSizes(){
   const t=$('auto').value.trim();
   $('sizes').innerHTML=SIZES.map((z,i)=>`<button type="button" id="size${i}" aria-pressed="${s.size===i}"${!t||(car&&car.z!==i)?' disabled':''}><b>${z.n}</b><span>${z.e}</span></button>`).join('');
   const short=!car&&!notIt&&LIST.some(c=>needs(c.k)&&!isYear(c.k)&&key(t)===c.k);
-  $('ex').textContent=!t?'Escribe el modelo: la armadora y el tamaño salen solos.':car?(car.fix?'Lo tomé como ':'')+`${car.b} ${car.n}: ${SIZES[car.z].n.toLowerCase()} según el catálogo. El tamaño queda fijo.`:short?'Escribe también la marca, para saber cuál es.':'No está en el catálogo: escribe la armadora y elige el tamaño. En el PDF saldrá "asignado por el asesor".';
+  $('ex').textContent=!t?'Para cotizar, escribe el modelo: la armadora y el tamaño salen solos.':car?(car.fix?'Lo tomé como ':'')+`${car.b} ${car.n}: ${SIZES[car.z].n.toLowerCase()} según el catálogo. El tamaño queda fijo.`:short?'Escribe también la marca, para saber cuál es.':'No está en el catálogo: escribe la armadora y elige el tamaño. En el PDF saldrá "asignado por el asesor".';
   if(car&&car.fix){const b=document.createElement('button');b.type='button';b.id='noes';b.textContent='No es ese';$('ex').append(' ',b)}
   $('ex').className=t&&!car?'warn':'';
 }
@@ -305,15 +306,20 @@ function levelCell(i){
 function drawRows(){
   $('rows').innerHTML=s.rows.map((r,i)=>`<tr${r.sp?' class="sp"':''}><td>${r.sp?`<input id="e${i}" aria-label="Descripción de la pieza especial, renglón ${i+1}" maxlength="30" placeholder="Describe la pieza" autocomplete="off">`:`<select id="p${i}" aria-label="Pieza, renglón ${i+1}"><option value="-1"></option>${PARTS.map((p,k)=>`<option value="${k}"${k===r.p?' selected':''}>${p[0]}</option>`).join('')}</select>`}</td><td id="c${i}">${levelCell(i)}</td><td><input id="q${i}" aria-label="Cantidad, renglón ${i+1}" inputmode="numeric" maxlength="4" value="${!has(r)?'':Number.isFinite(r.q)?r.q:''}"></td><td class="m" id="u${i}">${r.sp?`<input id="v${i}" aria-label="Precio unitario sin hojalatería, renglón ${i+1}" inputmode="decimal" maxlength="10" placeholder="Precio" autocomplete="off">`:''}</td><td class="m t" id="a${i}"></td><td><button class="del" id="x${i}" type="button" aria-label="Quitar renglón ${i+1}">×</button></td></tr>`).join('');
   s.rows.forEach((r,i)=>{if(r.sp){$('e'+i).value=r.t;$('v'+i).value=Number.isFinite(r.b)?r.b:''}});
-  $('add').disabled=s.rows.length>=MAXROWS;$('addsp').disabled=s.rows.length>=MAXROWS||s.rows.filter(r=>r.sp).length>=8;
 }
+// Para cotizar basta el modelo (y el tamaño, si no está en el catálogo): sin eso no se capturan piezas. Lo ya capturado se conserva
+function lock(){
+  const no=s.size<0;
+  s.rows.forEach((r,i)=>{['p','e','v','q'].forEach(k=>{const e=$(k+i);if(e)e.disabled=no});const l=$('l'+i);l.disabled=no||l.options.length<2});
+  $('add').disabled=no||s.rows.length>=MAXROWS;$('addsp').disabled=no||s.rows.length>=MAXROWS||s.rows.filter(r=>r.sp).length>=8;
+  $('rows').classList.toggle('off',no);$('bath').disabled=no;[5,3].forEach(n=>$('door'+n).disabled=no)}
 function update(){
   const c=calc();
   if(s.d>c.max){note=s.d===.2?'Quité el 20%: es solo con el baño de pintura completo.':'Quité el descuento: ya no alcanza el número de piezas.';s.d=0}
   s.rows.forEach((r,i)=>{const p=price(r),f=n=>money(n).replace('.00','');
     if(!r.sp)$('u'+i).textContent=p===null?'':f(p);$('a'+i).textContent=!has(r)?'':p===null?(r.sp?'Falta precio':'Falta auto'):okq(r)?f(p*r.q):'Cantidad'});
   $('sizes').classList.toggle('need',s.size<0&&c.rows.length>0);
-  $('bath').setAttribute('aria-pressed',isBath());drawDoors();
+  $('bath').setAttribute('aria-pressed',isBath());drawDoors();lock();
   $('rin').textContent=[s.rows.some(r=>isRin(r)&&r.l<2)?'Rin: si lleva reparación, se considera daño medio.':'',s.rows.some(r=>r.sp)?'Pieza especial: escribe el precio neto sin hojalatería. El nivel lo sube solo y se ve en el importe. Cuenta para el descuento si vale más de $999.':''].filter(Boolean).join(' ');
   $('disc').innerHTML=TIERS.map((t,i)=>`<button type="button" id="d${i}" aria-pressed="${s.d===t[1]}"${t[1]>c.max?' disabled':''}>${t[1]?Math.round(t[1]*100)+'%':'Ninguno'}${t[1]?`<small>${t[0]==='baño'?'baño de pintura':t[0]===5?'5 o más piezas':'desde '+t[0]+' piezas'}</small>`:''}</button>`).join('');
   $('dmsg').textContent=note||(c.max?`Con ${isBath()?'el baño de pintura':c.n+' piezas'} puedes dar hasta ${Math.round(c.max*100)}%. Tú decides si lo aplicas.`:'Se libera a partir de 3 piezas.');
@@ -423,8 +429,12 @@ const clean1=t=>t.replace(/[^\x20-\x7E\xA1-\xFF]/g,'').replace(/\s+/g,' ').trim(
 function ready(){ // revisa la orden antes de sacar cualquier PDF
   const c=calc();
   if(!/[\p{L}\d]/u.test($('ot').value)){say('Falta el número de OT: va en la hoja y en el nombre del archivo.',1);$('ot').focus();return false}
+  const falta=(f,t)=>{if(/[\p{L}\d]/u.test($(f).value))return false;say(t+' Para cotizar no hace falta, pero para imprimir sí.',1);$(f).focus();return true};
+  if(falta('asesor','Falta el nombre del asesor.')||falta('cliente','Falta el nombre del cliente.')||falta('tel','Falta el teléfono del cliente.'))return false;
   if(!$('auto').value.trim()){say('Falta el modelo del auto.',1);$('auto').focus();return false}
+  if(falta('marca','Falta la armadora.')||falta('anio','Falta el año modelo.'))return false;
   const y=$('anio').value.trim();if(y&&!(isYear(y)&&+y<=new Date().getFullYear()+1)){say('Revisa el año modelo: deben ser 4 números.',1);$('anio').focus();return false}
+  if(falta('color','Falta el color del auto.')||falta('placas','Faltan las placas.'))return false;
   if(s.size<0){say('Falta elegir el tamaño del auto.',1);$('size0').focus();return false}
   if(!c.rows.length){say('Falta agregar al menos una pieza.',1);($('p0')||$('e0')).focus();return false}
   for(let i=0;i<s.rows.length;i++){const r=s.rows[i];if(!r.sp)continue;
