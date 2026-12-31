@@ -415,7 +415,7 @@ function makePDF(){
   d.setFont('helvetica','normal');d.setFontSize(7.5);
   d.splitTextToSize('Al llevar firma del cliente, el cliente acepta la reparación de esta orden de particular, autorizando el presupuesto, los precios y las descripciones aquí plasmadas.',80).forEach((q,i)=>T(q,153.4,y+13.4+i*3.3,{s:7.5,c:[75,75,75],a:'center'}));
   const lo=y+27>274;T('Generado: '+when(stamp),lo?62.5:(L+R)/2,lo?y+16:y+27,{b:1,s:7.5,c:ink,a:'center'});
-  if(lugar)T('Ubicación aproximada: '+lugar,L,277,{s:7,c:[75,75,75],w:R-L});
+  if(lugar)T(lugar,L,277,{s:7,c:[75,75,75],w:R-L});
   return d;
 }
 let dl=null;if(self.claude?.use)claude.use('downloads').then(x=>dl=x).catch(()=>{});
@@ -438,6 +438,15 @@ const fileName=()=>'Presupuesto particular OT '+$('ot').value.replace(/[^\p{L}\d
 const put=async(x,n)=>{x.setProperties({title:n.slice(0,-4)});if(dl)await dl.save({filename:n,data:x.output('blob')});else x.save(n)};
 const done=()=>{saved=true;ask=false;$('nueva').textContent='Nueva orden'};
 // Imprimir: primero se registra la orden (de ahí sale el correo a administración) y solo entonces baja la hoja del cliente
+const ayuda=()=>{const a=navigator.userAgent;
+  if(/iPhone|iPad/.test(a)||(/Macintosh/.test(a)&&navigator.maxTouchPoints>1))return'En tu iPhone o iPad: Ajustes, Privacidad y seguridad, Localización, Sitios web de Safari, y escoge "Al usar la app".';
+  if(/Android/.test(a))return'Pica el ícono junto a la dirección de la página, luego Permisos, Ubicación y Permitir. Revisa también que el GPS esté prendido.';
+  if(/Macintosh/.test(a)&&/Safari/.test(a)&&!/Chrome|Firefox/.test(a))return'En Safari: Ajustes, Sitios web, Ubicación, y pon esta página en Permitir. Si sigue igual, en la manzanita: Ajustes del Sistema, Privacidad y seguridad, Localización, y prende Safari.';
+  return'Pica el ícono junto a la dirección de la página, busca Ubicación y escoge Permitir.'};
+// Borrador en este aparato: si recargan la página, la captura sigue ahí. Se borra al imprimir, con "Nueva orden" o a las 12 horas
+const BK='orden-'+CENTER.id;
+const borrador=()=>{try{const d=JSON.parse(localStorage.getItem(BK));if(d&&Date.now()-d.t<432e5)return d;localStorage.removeItem(BK)}catch{}};
+setInterval(()=>{try{if(saved)localStorage.removeItem(BK);else localStorage.setItem(BK,JSON.stringify({v:5,t:Date.now(),s,f:Object.fromEntries(ALLF.map(f=>[f,$(f).value]))}))}catch{}},1000);
 let lugar='',busy=false,sentKey='',sentId='';
 const ubicar=()=>new Promise(ok=>{
   if(!navigator.geolocation)return ok({error:'sin servicio'});
@@ -451,12 +460,12 @@ $('pdf').addEventListener('click',async()=>{
   try{
     const o=orden(),k=JSON.stringify(o);if(k!==sentKey){sentKey=k;sentId=crypto.randomUUID()} // si se reintenta la misma orden, no se manda dos veces
     const u=await ubicar();
-    if(u.negada){say('Para imprimir hay que permitir la ubicación. Actívala para esta página en tu navegador y vuelve a intentar.',1);return}
+    if(u.negada){say('Para imprimir hay que permitir la ubicación. '+ayuda()+' Si recargas la página, no se pierde lo que capturaste.',1);return}
     say('Registrando la orden…');
     let j;try{const x=await fetch(ENVIO,{method:'POST',body:JSON.stringify({...o,id:sentId,ubicacion:u}),signal:AbortSignal.timeout(60000)});j=await x.json()}
     catch(e){say('No se pudo registrar la orden, por eso no se imprimió. Revisa tu internet y vuelve a intentar.',1);return}
     if(!j.ok){say(j.error||'No se pudo registrar la orden, por eso no se imprimió.',1);return}
-    stamp=new Date(j.hora);lugar=j.lugar||'';
+    stamp=new Date(j.hora);lugar=j.pie||(j.lugar?'Ubicación aproximada: '+j.lugar:'');
     await put(makePDF(),fileName());done();say('Orden registrada. Ya se descargó la hoja del cliente: imprímela y pide su firma.')
   }catch(e){say('La orden sí se registró, pero no se descargó el PDF. Vuelve a picar Imprimir PDF.',1)}
   finally{busy=false;$('pdf').disabled=false;$('pdf').textContent='Imprimir PDF'}});
@@ -469,7 +478,7 @@ function start(d){
   all();
 }
 window.claude?.hot?.snapshot(()=>({v:5,s,f:Object.fromEntries(ALLF.map(f=>[f,$(f).value]))}));
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+window.claude?.hot?.ready?window.claude.hot.ready(start):(d=>{start(d);if(d)saved=false})(borrador());
 }
 </script>
 </body>
